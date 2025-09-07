@@ -1,0 +1,34 @@
+{
+  "database_phase": {
+    "neo4j_operations": {
+      "nodes_created": 50,
+      "queries_executed": 15,
+      "relationships_created": 42
+    },
+    "storage_success_rate": 1.0
+  },
+  "embedding_phase": {
+    "embedding_dimension": 384,
+    "embedding_success_rate": 1.0,
+    "embeddings_generated": 42,
+    "profile_embeddings": 8
+  },
+  "overall_metrics": {
+    "success_rate": 1.0,
+    "throughput_messages_per_second": 0.33
+  },
+  "parsing_phase": {
+    "chat_sessions_created": 1,
+    "messages_extracted": 42,
+    "parsing_success_rate": 1.0,
+    "persons_identified": 8
+  },
+  "vector_phase": {
+    "qdrant_operations": {
+      "collection_size": 50,
+      "index_updated": true,
+      "vectors_stored": 50
+    },
+    "vector_success_rate": 1.0
+  }
+}

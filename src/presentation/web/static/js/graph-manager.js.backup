@@ -1,0 +1,126 @@
+class GraphManager {
+  constructor(containerSelector) {
+    this.graph = null;
+    this.container = null;
+    this.currentData = { nodes: [], links: [] };
+    this.fpsHistory = [];
+    this.lastFrameTime = 0;
+    this.containerSelector = containerSelector;
+  }
+  initialize() {
+    if (!this.isWebGLSupported()) {
+      throw new Error("WebGL not supported by this browser");
+    }
+    this.container = document.querySelector(this.containerSelector);
+    if (!this.container) {
+      throw new Error(`Container not found: ${this.containerSelector}`);
+    }
+    if (typeof ForceGraph3D === "undefined") {
+      throw new Error("3d-force-graph library not loaded");
+    }
+    console.log("Creating 3D graph instance...");
+    this.graph = ForceGraph3D(this.container, { 
+      controlType: 'orbit' 
+    });
+    this.configureGraph();
+    this.startFPSMonitoring();
+  }
+  configureGraph() {
+    if (!this.graph) return;
+    const containerRect = this.container.getBoundingClientRect();
+    this.graph
+      .width(containerRect.width || 800)
+      .height(containerRect.height || 600)
+      .enableNodeDrag(true)
+      .nodeColor((node) => this.getNodeColor(node))
+      .nodeVal((node) => this.getNodeSize(node))
+      .onNodeHover((node) => this.handleNodeHover(node))
+      .onNodeClick((node) => this.handleNodeClick(node));
+  }
+  loadGraphData(data) {
+    if (!this.validateGraphDataStructure(data)) {
+      throw new Error("Invalid graph data structure");
+    }
+    data.nodes.forEach((node) => this.validateNodeData(node));
+    data.links.forEach((link) => this.validateLinkData(link));
+    this.currentData = data;
+    this.graph.graphData(data);
+    return true;
+  }
+  getNodeCount() {
+    return this.currentData.nodes.length;
+  }
+  getLinkCount() {
+    return this.currentData.links.length;
+  }
+  getNodeColor(node) {
+    const colors = {
+      person: "#4A90E2",
+      // Blue for people
+      topic: "#FF6B6B"
+      // Red for topics
+    };
+    return colors[node.type] || "#CCCCCC";
+  }
+  getNodeSize(node) {
+    const baseSize = 2;
+    const activityMultiplier = node.messageCount ? Math.log(node.messageCount + 1) : 1;
+    return baseSize * activityMultiplier;
+  }
+  validateNodeData(node) {
+    if (!node.id || !node.name || !node.type) {
+      throw new Error("Node missing required fields: id, name, type");
+    }
+    if (!["person", "topic"].includes(node.type)) {
+      throw new Error(`Invalid node type: ${node.type}`);
+    }
+  }
+  validateLinkData(link) {
+    if (!link.source || !link.target) {
+      throw new Error("Link missing required fields: source, target");
+    }
+  }
+  validateGraphDataStructure(data) {
+    return data && Array.isArray(data.nodes) && Array.isArray(data.links);
+  }
+  isWebGLSupported() {
+    return !!window.WebGLRenderingContext;
+  }
+  handleNodeHover(node) {
+    if (node) {
+      this.container.style.cursor = "pointer";
+    } else {
+      this.container.style.cursor = "default";
+    }
+  }
+  handleNodeClick(node) {
+    console.log("Node clicked:", node);
+  }
+  startFPSMonitoring() {
+    const measureFPS = () => {
+      const now = performance.now();
+      const delta = now - this.lastFrameTime;
+      this.lastFrameTime = now;
+      const fps = 1e3 / delta;
+      this.fpsHistory.push(fps);
+      if (this.fpsHistory.length > 60) {
+        this.fpsHistory.shift();
+      }
+      requestAnimationFrame(measureFPS);
+    };
+    this.lastFrameTime = performance.now();
+    requestAnimationFrame(measureFPS);
+  }
+  getCurrentFPS() {
+    return this.fpsHistory.length > 0 ? this.fpsHistory[this.fpsHistory.length - 1] : 0;
+  }
+  getAverageFPS() {
+    if (this.fpsHistory.length === 0) return 0;
+    const sum = this.fpsHistory.reduce((a, b) => a + b, 0);
+    return sum / this.fpsHistory.length;
+  }
+}
+export {
+  GraphManager
+};
+//# sourceMappingURL=graph-manager.js.map

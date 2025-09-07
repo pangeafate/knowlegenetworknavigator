@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/utils/enhanced_logger.py
+# hypothesis_version: 6.138.14
+
+[0.5, 1.0, 1000, 'Operation failed', 'Operation started', 'actual_payload', 'collection', 'component', 'data_processing', 'data_quality', 'data_source', 'duration_ms', 'endpoint', 'error', 'error_context', 'failed', 'failure', 'fallback', 'fallback_reason', 'input_summary', 'mcp_integration', 'memory_before_mb', 'memory_usage_mb', 'message', 'operation', 'output_summary', 'parameters', 'payload_sample', 'performance', 'performance_metrics', 'performance_ms', 'phase', 'processing_timestamp', 'real', 'response_summary', 'result_info', 'result_summary', 'stage', 'start', 'start_time', 'status', 'success', 'timestamp', 'tool_name', 'traceback', 'type', 'vector_count', 'vector_storage', 'web_endpoint']

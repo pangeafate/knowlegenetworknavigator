@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/services/telegram_parsing_helpers.py
+# hypothesis_version: 6.138.14
+
+['%Y-%m-%d', '%Y-%m-%d %H:%M:%S', '%d.%m.%Y', '%d.%m.%Y %H:%M:%S', 'Unknown Chat', '_', 'author', 'chat_name', 'content', 'date', 'date_range', 'div', 'end_date', 'first_seen', 'from_name', 'html.parser', 'id', 'last_seen', 'message', 'message_count', 'message_type', 'participant_count', 'reply_to_id', 'start_date', 'text', 'thread_id', 'timestamp', 'title']

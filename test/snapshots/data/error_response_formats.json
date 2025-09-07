@@ -1,0 +1,44 @@
+{
+  "database_error": {
+    "details": {
+      "database": "neo4j",
+      "operation": "graph_query",
+      "retry_attempted": true,
+      "timeout_ms": 5000
+    },
+    "error_type": "database_error",
+    "message": "Neo4j connection timeout",
+    "status": "error"
+  },
+  "not_found_error": {
+    "details": {
+      "resource_id": "msg_nonexistent",
+      "resource_type": "message",
+      "suggestion": "Check if the message ID is correct"
+    },
+    "error_type": "not_found",
+    "message": "Resource not found",
+    "status": "error"
+  },
+  "rate_limit_error": {
+    "details": {
+      "limit": 100,
+      "retry_after": 3600,
+      "window": "1 hour"
+    },
+    "error_type": "rate_limit_exceeded",
+    "message": "Too many requests",
+    "status": "error"
+  },
+  "validation_error": {
+    "details": {
+      "expected": "at least 3 characters",
+      "field": "query.text",
+      "received": "ab",
+      "violation": "minimum_length"
+    },
+    "error_type": "validation_error",
+    "message": "Invalid search query format",
+    "status": "error"
+  }
+}

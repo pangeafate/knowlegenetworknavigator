@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/services/graph_data_service.py
+# hypothesis_version: 6.138.14
+
+['Persons failed', '_mock_name', 'all', 'data_sources', 'filters_applied', 'limit', 'metadata', 'node_counts', 'node_type', 'person', 'persons', 'relationships', 'timestamp', 'topic', 'topics']

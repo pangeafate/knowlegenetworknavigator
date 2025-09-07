@@ -1,0 +1,39 @@
+{
+  "operation": "bulk_message_analysis",
+  "operation_details": [
+    {
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "Message content is empty"
+      },
+      "input": {
+        "message_id": "msg_invalid"
+      },
+      "operation_id": "op_002",
+      "status": "failed",
+      "type": "embedding_generation"
+    },
+    {
+      "input": {
+        "message_id": "msg_001"
+      },
+      "operation_id": "op_001",
+      "output": {
+        "dimension": 384,
+        "embedding_id": "emb_001"
+      },
+      "status": "success",
+      "type": "embedding_generation"
+    }
+  ],
+  "performance_metrics": {
+    "average_operation_time_ms": 23.4
+  },
+  "results": {
+    "failed_operations": 2,
+    "success_rate": 0.98,
+    "successful_operations": 98,
+    "total_operations": 100
+  },
+  "status": "success"
+}

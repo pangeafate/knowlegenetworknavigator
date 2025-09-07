@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/services/config_backup_utils.py
+# hypothesis_version: 6.138.14
+
+['%Y%m%d_%H%M%S', '*.ini', '*.json', '*.yml']

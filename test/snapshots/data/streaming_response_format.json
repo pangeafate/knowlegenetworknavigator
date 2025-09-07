@@ -1,0 +1,56 @@
+{
+  "connection_metadata": {
+    "compression": true,
+    "heartbeat_interval": 30,
+    "max_message_size": 65536,
+    "protocol": "websocket"
+  },
+  "message_format": {
+    "event_types": {
+      "graph_update": {
+        "data": {
+          "affected_relationships": [
+            "authored_by_user_123"
+          ],
+          "node_id": "msg_new",
+          "operation": "node_added"
+        },
+        "metadata": {
+          "sequence": 1003
+        },
+        "type": "graph_update"
+      },
+      "new_message": {
+        "data": {
+          "author": "user_123",
+          "content": "Real-time message content",
+          "message_id": "msg_new",
+          "thread_id": "thread_456"
+        },
+        "metadata": {
+          "sequence": 1001
+        },
+        "type": "new_message"
+      },
+      "user_activity": {
+        "data": {
+          "activity": "typing",
+          "thread_id": "thread_456",
+          "user_id": "user_456"
+        },
+        "metadata": {
+          "sequence": 1002
+        },
+        "type": "user_activity"
+      }
+    }
+  },
+  "stream_info": {
+    "subscriptions": [
+      "graph_updates",
+      "new_messages",
+      "user_activity"
+    ],
+    "type": "message_updates"
+  }
+}

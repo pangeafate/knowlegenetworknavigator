@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-navigator/schemas/message_embedding",
+  "title": "Message Embedding Schema",
+  "description": "Schema for message embedding data from Embedding Service to Vector Storage",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique message identifier"
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 768,
+      "maxItems": 768,
+      "description": "768-dimensional embedding vector for LaBSE model"
+    },
+    "preprocessed_text": {
+      "type": "string",
+      "description": "Text after preprocessing for embedding"
+    },
+    "original_text": {
+      "type": "string",
+      "description": "Original message text before preprocessing"
+    }
+  },
+  "required": ["message_id", "vector", "preprocessed_text", "original_text"],
+  "additionalProperties": false
+}

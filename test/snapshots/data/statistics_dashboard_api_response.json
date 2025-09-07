@@ -1,0 +1,78 @@
+{
+  "dashboard_data": {
+    "activity_trends": {
+      "daily_activity": [
+        {
+          "active_users": 12,
+          "date": "2024-09-02",
+          "message_count": 31
+        },
+        {
+          "active_users": 8,
+          "date": "2024-09-01",
+          "message_count": 23
+        },
+        {
+          "active_users": 9,
+          "date": "2024-09-03",
+          "message_count": 28
+        }
+      ],
+      "hourly_distribution": {
+        "average_hourly_messages": 5.2,
+        "lowest_hour": 3,
+        "peak_hour": 14
+      }
+    },
+    "overview_metrics": {
+      "active_conversations": 12,
+      "messages_today": 45,
+      "total_messages": 1542,
+      "total_persons": 28,
+      "total_threads": 156
+    },
+    "top_contributors": [
+      {
+        "engagement_score": 0.76,
+        "expertise_tags": [
+          "javascript",
+          "web-dev",
+          "react"
+        ],
+        "message_count": 198,
+        "name": "Bob",
+        "user_id": "bob"
+      },
+      {
+        "engagement_score": 0.89,
+        "expertise_tags": [
+          "python",
+          "ai",
+          "data-analysis"
+        ],
+        "message_count": 245,
+        "name": "Alice",
+        "user_id": "alice"
+      }
+    ],
+    "topic_analysis": {
+      "topic_diversity_score": 0.72,
+      "trending_topics": [
+        {
+          "growth_rate": 0.15,
+          "message_count": 76,
+          "topic": "web-development"
+        },
+        {
+          "growth_rate": 0.23,
+          "message_count": 89,
+          "topic": "machine-learning"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "cache_status": "fresh"
+  },
+  "status": "success"
+}

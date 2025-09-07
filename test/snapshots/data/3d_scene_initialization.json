@@ -1,0 +1,83 @@
+{
+  "render_settings": {
+    "alpha": false,
+    "antialias": true,
+    "post_processing": {
+      "bloom": {
+        "enabled": false
+      },
+      "fxaa": {
+        "enabled": true
+      }
+    },
+    "precision": "highp",
+    "shadows": {
+      "cascade": false,
+      "enabled": true,
+      "type": "PCFSoftShadowMap"
+    }
+  },
+  "scene_setup": {
+    "camera": {
+      "aspect": 1.777777777777778,
+      "far": 10000,
+      "fov": 75,
+      "near": 0.1,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 1000
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "type": "PerspectiveCamera"
+    },
+    "controls": {
+      "damping_factor": 0.05,
+      "enable_damping": true,
+      "enable_pan": true,
+      "enable_rotate": true,
+      "enable_zoom": true,
+      "enabled": true,
+      "type": "OrbitControls"
+    },
+    "lighting": {
+      "ambient_light": {
+        "color": 4210752,
+        "intensity": 0.6
+      },
+      "directional_lights": [
+        {
+          "cast_shadow": true,
+          "color": 16777215,
+          "intensity": 0.8,
+          "position": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        }
+      ]
+    }
+  },
+  "webgl_context": {
+    "capabilities": {
+      "max_fragment_uniform_vectors": 1024,
+      "max_texture_size": 16384,
+      "max_vertex_attributes": 16,
+      "max_vertex_uniform_vectors": 1024,
+      "supports_instancing": true,
+      "supports_vertex_array_objects": true
+    },
+    "extensions": [
+      "EXT_color_buffer_float",
+      "EXT_disjoint_timer_query_webgl2",
+      "OES_texture_float_linear"
+    ],
+    "renderer": "WebGL2Renderer",
+    "version": "WebGL2"
+  }
+}

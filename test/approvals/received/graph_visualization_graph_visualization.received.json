@@ -1,0 +1,63 @@
+{
+  "errors": [
+    {
+      "affected_nodes": [
+        "person_partial_001"
+      ],
+      "message": "Some node metadata could not be retrieved",
+      "severity": "warning",
+      "type": "data_incomplete"
+    },
+    {
+      "affected_links": 3,
+      "message": "Unable to calculate semantic similarity for some links",
+      "severity": "error",
+      "type": "link_calculation_failed"
+    }
+  ],
+  "links": [],
+  "metadata": {
+    "generated_at": "2024-09-07T10:30:00Z",
+    "graph_type": "error_recovery_test",
+    "has_errors": true,
+    "query_duration_ms": 89,
+    "total_links": 0,
+    "total_nodes": 2
+  },
+  "nodes": [
+    {
+      "id": "person_complete_001",
+      "metadata": {
+        "data_completeness": 1.0,
+        "message_count": 45
+      },
+      "name": "Complete User Data",
+      "status": "complete",
+      "type": "person"
+    },
+    {
+      "id": "person_partial_001",
+      "metadata": {
+        "data_completeness": 0.67,
+        "message_count": 23,
+        "missing_fields": [
+          "centrality_score",
+          "expertise_domains"
+        ]
+      },
+      "name": "Partial User Data",
+      "status": "partial",
+      "type": "person"
+    }
+  ],
+  "recovery_actions": [
+    "Include additional data sources",
+    "Manual review recommended",
+    "Retry with relaxed filtering criteria"
+  ],
+  "warnings": [
+    "Consider adjusting similarity thresholds",
+    "Graph density is unusually low",
+    "No links could be established between nodes"
+  ]
+}

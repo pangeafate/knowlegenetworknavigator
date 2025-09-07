@@ -1,0 +1,91 @@
+{
+  "focused_state": {
+    "camera_state": {
+      "position": {
+        "x": 10.5,
+        "y": 20.3,
+        "z": 50
+      },
+      "target": {
+        "x": 10.5,
+        "y": 20.3,
+        "z": 15.7
+      },
+      "zoom_level": 2.5
+    },
+    "focus_target": {
+      "id": "person_001",
+      "type": "person"
+    },
+    "phase": "focused",
+    "visibility_state": {
+      "background_dimmed": true,
+      "focused_object_opacity": 1.0,
+      "related_objects_opacity": 0.7,
+      "unrelated_objects_opacity": 0.2
+    }
+  },
+  "loading_state": {
+    "loading_indicators": {
+      "progress_bar": {
+        "progress": 0.6,
+        "visible": true
+      },
+      "spinner": {
+        "rotation_speed": 2.0,
+        "visible": true
+      },
+      "status_text": "Compiling materials..."
+    },
+    "phase": "loading",
+    "progress": {
+      "geometries_created": true,
+      "graph_data_loaded": true,
+      "layout_computed": false,
+      "materials_compiled": false,
+      "scene_assembled": false
+    }
+  },
+  "ready_state": {
+    "phase": "ready",
+    "scene_status": {
+      "animations_active": 3,
+      "edges_rendered": 42,
+      "interactive": true,
+      "nodes_rendered": 25,
+      "performance_stable": true
+    },
+    "ui_state": {
+      "controls_enabled": true,
+      "info_panels_initialized": true,
+      "search_functional": true,
+      "tooltips_ready": true
+    }
+  },
+  "search_state": {
+    "matching_objects": [
+      {
+        "highlighted": true,
+        "id": "message_003",
+        "relevance": 0.87
+      },
+      {
+        "highlighted": true,
+        "id": "message_007",
+        "relevance": 0.83
+      },
+      {
+        "highlighted": true,
+        "id": "person_001",
+        "relevance": 0.92
+      }
+    ],
+    "phase": "search_active",
+    "search_query": "python machine learning",
+    "visual_filtering": {
+      "connection_highlighting": true,
+      "matched_objects_color": 16761095,
+      "unmatched_objects_opacity": 0.3
+    }
+  }
+}

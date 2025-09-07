@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Error Response Schema",
+  "description": "Schema for standardized error responses across all API endpoints",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable error message"
+    },
+    "message": {
+      "type": "string",
+      "description": "Detailed error description"
+    },
+    "status_code": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599,
+      "description": "HTTP status code"
+    },
+    "error_code": {
+      "type": "string",
+      "pattern": "^[A-Z_]+$",
+      "description": "Machine-readable error code"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Error occurrence timestamp"
+    },
+    "endpoint": {
+      "type": "string",
+      "pattern": "^/.*",
+      "description": "API endpoint where error occurred"
+    },
+    "request_id": {
+      "type": "string",
+      "description": "Unique request identifier for tracing"
+    },
+    "details": {
+      "type": "object",
+      "description": "Additional error details",
+      "additionalProperties": true
+    },
+    "retry_after": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seconds to wait before retrying (for rate limiting)"
+    }
+  },
+  "required": ["error", "timestamp"],
+  "additionalProperties": false
+}

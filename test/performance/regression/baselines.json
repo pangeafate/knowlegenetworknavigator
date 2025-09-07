@@ -1,0 +1,157 @@
+{
+  "embedding_batch_50": {
+    "metrics": {
+      "mean_time": 0.5,
+      "min_time": 0.4,
+      "max_time": 0.6,
+      "per_message": 0.01
+    },
+    "history": [],
+    "updated_at": 1704067200
+  },
+  "vector_search_standard": {
+    "metrics": {
+      "mean_time": 0.05,
+      "min_time": 0.03,
+      "max_time": 0.08,
+      "p95_time": 0.07
+    },
+    "history": [],
+    "updated_at": 1704067200
+  },
+  "database_mixed_queries": {
+    "metrics": {
+      "mean_time": 0.3,
+      "min_time": 0.2,
+      "max_time": 0.5,
+      "queries_per_second": 10
+    },
+    "history": [],
+    "updated_at": 1704067200
+  },
+  "embedding_single": {
+    "metrics": {
+      "mean_time": 7.79737252742052e-06,
+      "median_time": 7.582944817841053e-06,
+      "p95_time": 8.416012860834599e-06,
+      "memory_mb": 0.015625,
+      "cpu_percent": 0.0
+    },
+    "history": [],
+    "updated_at": 1757261562.8071182
+  },
+  "vector_search": {
+    "metrics": {
+      "mean_time": 0.011012963900187363,
+      "median_time": 0.011176708503626287,
+      "p95_time": 0.011229790979996324,
+      "memory_mb": 0.015625
+    },
+    "history": [],
+    "updated_at": 1757261563.261475
+  },
+  "database_query": {
+    "metrics": {
+      "mean_time": 0.024136872933013365,
+      "max_time": 0.0250526670133695,
+      "queries_per_second": 41.43038755580651,
+      "memory_mb": 0.0
+    },
+    "history": [],
+    "updated_at": 1757261563.83338
+  },
+  "memory_usage": {
+    "metrics": {
+      "peak_memory_mb": 875.5,
+      "avg_memory_mb": 782.684375,
+      "memory_variance": 69.10888171973328,
+      "gc_collections": 14
+    },
+    "history": [],
+    "updated_at": 1757261565.549938
+  },
+  "concurrent_ops": {
+    "metrics": {
+      "total_time": 0.013156874920241535,
+      "thread_efficiency": 7.60058909172667,
+      "cpu_percent": 57.72307692307692,
+      "context_switches": 0
+    },
+    "history": [],
+    "updated_at": 1757261565.679683
+  },
+  "test_metric": {
+    "metrics": {
+      "response_time": 0.11499999999999999,
+      "memory_mb": 53.5
+    },
+    "history": [
+      {
+        "response_time": 0.11,
+        "memory_mb": 52
+      },
+      {
+        "response_time": 0.105,
+        "memory_mb": 51
+      },
+      {
+        "response_time": 0.12,
+        "memory_mb": 55
+      },
+      {
+        "response_time": 0.13,
+        "memory_mb": 58
+      }
+    ],
+    "updated_at": 1757261565.681221
+  },
+  "statistical_test": {
+    "metrics": {
+      "time": 0.09721060025368441,
+      "memory": 98.70632487430046
+    },
+    "history": [
+      {
+        "time": 0.11465648768921555,
+        "memory": 98.87111849756732
+      },
+      {
+        "time": 0.10067528204687924,
+        "memory": 92.87625906893271
+      },
+      {
+        "time": 0.09455617275474817,
+        "memory": 100.55461294854933
+      },
+      {
+        "time": 0.08849006422577697,
+        "memory": 101.87849009172837
+      },
+      {
+        "time": 0.09399361310081196,
+        "memory": 98.54153125103362
+      },
+      {
+        "time": 0.09398293387770604,
+        "memory": 109.26139092254469
+      },
+      {
+        "time": 0.09986502775262067,
+        "memory": 94.7114453552205
+      },
+      {
+        "time": 0.1082254491210319,
+        "memory": 93.89578175014489
+      },
+      {
+        "time": 0.10208863595004757,
+        "memory": 90.20164938060113
+      },
+      {
+        "time": 0.0867181395110157,
+        "memory": 100.98430617934562
+      }
+    ],
+    "updated_at": 1757261565.684561
+  }
+}

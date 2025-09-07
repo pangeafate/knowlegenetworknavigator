@@ -1,0 +1,135 @@
+{
+  "3d_objects": {
+    "edge_geometries": [
+      {
+        "curve_points": [
+          {
+            "x": 10.5,
+            "y": 20.3,
+            "z": 15.7
+          },
+          {
+            "x": 17.8,
+            "y": 17.95,
+            "z": 11.95
+          },
+          {
+            "x": 25.1,
+            "y": 15.6,
+            "z": 8.2
+          }
+        ],
+        "geometry": {
+          "height": 20.5,
+          "radius_bottom": 0.5,
+          "radius_top": 0.5,
+          "type": "CylinderGeometry"
+        },
+        "id": "authored_001",
+        "material": {
+          "color": 16771899,
+          "opacity": 0.6,
+          "transparent": true,
+          "type": "MeshBasicMaterial"
+        },
+        "source": "person_001",
+        "target": "message_001",
+        "type": "AUTHORED"
+      }
+    ],
+    "node_geometries": [
+      {
+        "geometry": {
+          "radius": 8,
+          "segments": 16,
+          "type": "SphereGeometry"
+        },
+        "id": "person_001",
+        "material": {
+          "color": 5025616,
+          "opacity": 0.8,
+          "transparent": true,
+          "type": "MeshLambertMaterial"
+        },
+        "metadata": {
+          "expertise_areas": [
+            "ai",
+            "python"
+          ],
+          "message_count": 15,
+          "name": "Alice"
+        },
+        "position": {
+          "x": 10.5,
+          "y": 20.3,
+          "z": 15.7
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        },
+        "type": "person"
+      },
+      {
+        "geometry": {
+          "depth": 4,
+          "height": 4,
+          "type": "BoxGeometry",
+          "width": 4
+        },
+        "id": "message_001",
+        "material": {
+          "color": 2201331,
+          "opacity": 0.9,
+          "transparent": true,
+          "type": "MeshLambertMaterial"
+        },
+        "metadata": {
+          "author": "person_001",
+          "content": "Hello everyone!"
+        },
+        "position": {
+          "x": 25.1,
+          "y": 15.6,
+          "z": 8.2
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "type": "message"
+      }
+    ]
+  },
+  "input_graph": {
+    "edge_types": [
+      "AUTHORED",
+      "MENTIONED",
+      "REPLIED_TO"
+    ],
+    "edges": 42,
+    "node_types": [
+      "message",
+      "person",
+      "thread"
+    ],
+    "nodes": 25
+  },
+  "layout_algorithm": {
+    "convergence": {
+      "achieved": true,
+      "final_energy": 0.02,
+      "iterations_used": 287
+    },
+    "name": "force_directed_3d",
+    "parameters": {
+      "alpha_decay": 0.01,
+      "charge_strength": -300,
+      "force_strength": 0.8,
+      "iterations": 300,
+      "link_distance": 50
+    }
+  }
+}

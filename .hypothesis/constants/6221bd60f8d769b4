@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/services/database_explorer_service.py
+# hypothesis_version: 6.138.14
+
+['+00:00', 'Z', 'all', 'last_updated', 'message_count', 'person_count', 'total_nodes']

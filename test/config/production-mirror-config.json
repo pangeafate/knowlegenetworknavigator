@@ -1,0 +1,170 @@
+{
+  "name": "Knowledge Network Navigator - Production Mirror Configuration",
+  "version": "1.0.0",
+  "description": "Configuration validation for production mirror test environment",
+  
+  "neo4j": {
+    "image": "neo4j:5.15-community",
+    "authentication": {
+      "enabled": true,
+      "user": "neo4j",
+      "password_env": "NEO4J_PRODUCTION_MIRROR_PASSWORD"
+    },
+    "memory": {
+      "heap_initial": "512m",
+      "heap_max": "1G", 
+      "pagecache": "256m"
+    },
+    "plugins": ["apoc"],
+    "apoc_config": {
+      "export_enabled": true,
+      "import_enabled": true,
+      "unrestricted_procedures": ["apoc.*"]
+    },
+    "ports": {
+      "http": 7479,
+      "bolt": 7689
+    },
+    "expected_labels": ["Person", "Message", "Thread", "Topic"],
+    "expected_relationships": ["SENT", "BELONGS_TO", "MENTIONS", "RELATED_TO"]
+  },
+  
+  "qdrant": {
+    "image": "qdrant/qdrant:v1.7.4",
+    "ports": {
+      "http": 6337,
+      "grpc": 6338
+    },
+    "performance": {
+      "max_request_size_mb": 32,
+      "max_search_threads": 4,
+      "max_optimization_threads": 2,
+      "flush_interval_sec": 5,
+      "optimization_cpu_budget": 2
+    },
+    "storage": {
+      "default_segment_number": 4,
+      "on_disk_payload": false
+    },
+    "vector_config": {
+      "dimension": 768,
+      "distance_metric": "Cosine",
+      "collection_name": "knowledge_vectors"
+    }
+  },
+  
+  "application": {
+    "vector_dimension": 768,
+    "distance_metric": "Cosine",
+    "batch_size": 1000,
+    "max_concurrent_operations": 4,
+    "timeout_seconds": 60,
+    "embedding_model": {
+      "name": "LaBSE",
+      "path": "sentence-transformers/LaBSE",
+      "normalize": true
+    }
+  },
+  
+  "html_parsing": {
+    "encoding": "utf-8",
+    "parser_type": "lxml", 
+    "extract_metadata": true,
+    "supported_formats": ["html", "htm"],
+    "telegram_specific": {
+      "message_class": "message",
+      "text_class": "text",
+      "date_format": "iso8601"
+    }
+  },
+  
+  "api_formats": {
+    "response_format": "json",
+    "error_format": "json",
+    "data_types": {
+      "person_id": "string",
+      "message_id": "string", 
+      "thread_id": "string",
+      "topic_id": "string",
+      "vector": "array[float]",
+      "timestamp": "iso8601"
+    },
+    "required_fields": {
+      "person": ["id", "name"],
+      "message": ["id", "text", "author", "timestamp"],
+      "vector_result": ["id", "score", "payload"]
+    }
+  },
+  
+  "validation": {
+    "schema_validation": {
+      "enabled": true,
+      "strict_mode": true,
+      "compare_constraints": true,
+      "compare_indexes": true
+    },
+    "api_validation": {
+      "enabled": true,
+      "response_structure": true,
+      "data_types": true,
+      "required_fields": true
+    },
+    "vector_validation": {
+      "enabled": true,
+      "dimension_match": true,
+      "distance_calculation": true,
+      "search_results_consistency": true
+    },
+    "performance_validation": {
+      "enabled": true,
+      "response_time_monitoring": true,
+      "memory_usage_tracking": true,
+      "throughput_measurement": true
+    }
+  },
+  
+  "performance": {
+    "max_response_time_ratio": 2.0,
+    "memory_usage_ratio": 1.5,
+    "throughput_ratio": 0.8,
+    "acceptable_variance": 0.1,
+    "benchmark_operations": {
+      "neo4j_create_node": 100,
+      "neo4j_search_query": 50,
+      "qdrant_insert_vector": 100,
+      "qdrant_search_similar": 50
+    }
+  },
+  
+  "mcp_integration": {
+    "neo4j": {
+      "enabled": true,
+      "timeout": 30,
+      "retry_attempts": 3
+    },
+    "qdrant": {
+      "enabled": true,
+      "timeout": 30,
+      "retry_attempts": 3
+    }
+  },
+  
+  "testing": {
+    "test_data": {
+      "sample_html_files": ["test_telegram_export.html"],
+      "sample_vectors": 100,
+      "sample_persons": 10,
+      "sample_messages": 50
+    },
+    "cleanup": {
+      "auto_cleanup": true,
+      "preserve_test_collections": false,
+      "cleanup_timeout": 30
+    },
+    "parallel_testing": {
+      "enabled": true,
+      "max_workers": 4,
+      "test_isolation": true
+    }
+  }
+}

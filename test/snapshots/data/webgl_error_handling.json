@@ -1,0 +1,86 @@
+{
+  "insufficient_performance": {
+    "automatic_adjustments": {
+      "geometry_simplification": {
+        "edge_detail_reduced": true,
+        "node_segments_reduced": true,
+        "particle_count_halved": true
+      },
+      "quality_reduction": {
+        "antialiasing_disabled": true,
+        "lod_bias_increased": 1.5,
+        "shadows_disabled": true
+      }
+    },
+    "detection": {
+      "actual_fps": 18,
+      "consecutive_low_fps_frames": 150,
+      "fps_threshold": 30
+    },
+    "error_type": "PERFORMANCE_INSUFFICIENT"
+  },
+  "memory_limit_exceeded": {
+    "detection": {
+      "current_usage_mb": 285,
+      "memory_limit_mb": 256,
+      "webgl_context_lost": true
+    },
+    "error_type": "GPU_MEMORY_LIMIT",
+    "recovery_strategy": {
+      "context_restoration": {
+        "attempted": true,
+        "successful": true
+      },
+      "memory_cleanup": {
+        "buffers_optimized": 8,
+        "geometries_simplified": 25,
+        "textures_released": 12
+      }
+    }
+  },
+  "shader_compilation_errors": {
+    "error_type": "SHADER_COMPILATION_FAILED",
+    "failed_shaders": [
+      {
+        "error": "Extension not available",
+        "name": "edge_gradient_fragment",
+        "type": "fragment"
+      },
+      {
+        "error": "Precision qualifier not supported",
+        "name": "node_glow_vertex",
+        "type": "vertex"
+      }
+    ],
+    "fallback_shaders": {
+      "basic_material_fragment": "available",
+      "basic_material_vertex": "available",
+      "feature_degradation": [
+        "no_glow_effects",
+        "no_gradient_edges"
+      ]
+    }
+  },
+  "webgl_not_supported": {
+    "detection": {
+      "user_agent": "browser_without_webgl",
+      "webgl1_available": false,
+      "webgl2_available": false
+    },
+    "error_type": "WebGL_NOT_SUPPORTED",
+    "fallback": {
+      "fallback_renderer": "canvas_2d",
+      "features_available": [
+        "basic_graph",
+        "pan",
+        "zoom"
+      ],
+      "features_disabled": [
+        "3d_rotation",
+        "lighting",
+        "shadows"
+      ],
+      "user_message": "3D visualization not supported. Using 2D fallback."
+    }
+  }
+}

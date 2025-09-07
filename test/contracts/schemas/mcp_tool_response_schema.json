@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-navigator/schemas/mcp_tool_response",
+  "title": "MCP Tool Response Schema",
+  "description": "Schema for MCP tool responses to ensure interface consistency",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "description": "Indicates if the operation was successful"
+    },
+    "data": {
+      "description": "The response data - type varies by operation",
+      "oneOf": [
+        {"type": "object"},
+        {"type": "array"}, 
+        {"type": "string"},
+        {"type": "number"},
+        {"type": "null"}
+      ]
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": ["message", "code"]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "execution_time": {"type": "number"},
+        "tool_name": {"type": "string"},
+        "timestamp": {"type": "string"}
+      }
+    }
+  },
+  "required": ["success"],
+  "additionalProperties": true,
+  "if": {
+    "properties": {
+      "success": {"const": false}
+    }
+  },
+  "then": {
+    "required": ["error"]
+  },
+  "else": {
+    "required": ["data"]
+  }
+}

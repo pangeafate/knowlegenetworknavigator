@@ -1,0 +1,1 @@
+"""Snapshot utilities for normalization and comparison."""

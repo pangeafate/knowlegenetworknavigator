@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graph Data Response Schema",
+  "description": "Schema for /api/graph/data endpoint response",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "Array of graph nodes (persons, topics, messages)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(person|topic|message)\\d+$",
+            "description": "Unique node identifier with type prefix"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Display name of the node"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["person", "topic", "message"],
+            "description": "Type of node"
+          },
+          "messageCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of messages for person nodes"
+          },
+          "activityLevel": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Activity level for topic nodes (0-1)"
+          },
+          "x": {
+            "type": "number",
+            "description": "X coordinate for 3D positioning"
+          },
+          "y": {
+            "type": "number", 
+            "description": "Y coordinate for 3D positioning"
+          },
+          "z": {
+            "type": "number",
+            "description": "Z coordinate for 3D positioning"
+          },
+          "properties": {
+            "type": "object",
+            "description": "Additional node properties",
+            "additionalProperties": true
+          }
+        },
+        "required": ["id", "name", "type"],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "description": "Array of connections between nodes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source node ID"
+          },
+          "target": {
+            "type": "string", 
+            "description": "Target node ID"
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Connection strength (0-1)"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["expertise", "mentions", "connects_to", "sent"],
+            "description": "Type of relationship"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Connection weight for force simulation"
+          }
+        },
+        "required": ["source", "target"],
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Response metadata",
+      "properties": {
+        "totalNodes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of nodes"
+        },
+        "totalLinks": {
+          "type": "integer", 
+          "minimum": 0,
+          "description": "Total number of links"
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["neo4j", "file_json", "mock"],
+          "description": "Source of the data"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$",
+          "description": "API version"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Response generation timestamp"
+        },
+        "performance": {
+          "type": "object",
+          "properties": {
+            "queryTime": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Query execution time in milliseconds"
+            },
+            "transformTime": {
+              "type": "number", 
+              "minimum": 0,
+              "description": "Data transformation time in milliseconds"
+            },
+            "totalTime": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Total response time in milliseconds"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["nodes", "links"],
+  "additionalProperties": false
+}

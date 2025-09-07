@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/services/metrics_collector.py
+# hypothesis_version: 6.138.14
+
+[0.1, 12.3, 15.2, 25.5, 45.8, 100, 1024, '/', 'Metrics unavailable', 'avg_response_time_ms', 'collections', 'connections', 'counter', 'cpu_percent', 'databases', 'disk_usage_percent', 'end', 'error', 'error_rate', 'gauge', 'healthy', 'histogram', 'load_average', 'memory_percent', 'memory_usage_mb', 'metric_id', 'neo4j', 'p95_response_time_ms', 'performance', 'qdrant', 'query_rate', 'requests_per_second', 'start', 'status', 'success', 'system', 'time_range', 'timestamp', 'uptime_seconds', 'utf-8', 'vectors_count']

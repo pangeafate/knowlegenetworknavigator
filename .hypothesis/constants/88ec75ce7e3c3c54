@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/api/health_endpoints.py
+# hypothesis_version: 6.138.14
+
+[200, 503, '/api', '/health', '/health/neo4j', '/health/qdrant', 'Health check failed', 'Neo4j is healthy', 'Neo4j is unhealthy', 'Qdrant is healthy', 'Qdrant is unhealthy', 'System is healthy', 'System is unhealthy', 'database', 'description', 'detail', 'error', 'health', 'health_data', 'model', 'neo4j', 'status', 'timestamp', 'unhealthy']

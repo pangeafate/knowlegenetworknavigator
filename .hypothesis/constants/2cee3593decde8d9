@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/infrastructure/databases/neo4j/direct_neo4j_data_access.py
+# hypothesis_version: 6.138.14
+
+[0.87, 0.95, 100, '...', '2025-09-07T12:00:00Z', 'Neo4j client closed', 'No content', 'UNKNOWN', 'Unknown', 'all', 'author', 'content', 'count', 'first_seen', 'id', 'isoformat', 'last_seen', 'latest_first_seen', 'latest_last_seen', 'limit', 'message', 'message_count', 'name', 'neo4j', 'offset', 'page', 'pagination', 'password', 'person', 'person_count', 'properties', 'query', 'records', 'rel_type', 'relationship_count', 'relevance', 'results', 'search_query', 'source', 'target', 'timestamp', 'title', 'total', 'total_count', 'total_found', 'total_message_count', 'total_nodes', 'total_pages', 'type', 'unknown']

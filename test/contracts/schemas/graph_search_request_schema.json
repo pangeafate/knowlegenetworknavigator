@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graph Search Request Schema", 
+  "description": "Schema for /api/graph/search endpoint request body",
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Search query string"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["text", "semantic", "hybrid"],
+      "default": "text",
+      "description": "Type of search to perform"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "description": "Maximum number of results to return"
+    },
+    "filters": {
+      "type": "object",
+      "description": "Search filters",
+      "properties": {
+        "nodeTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["person", "topic", "message"]
+          },
+          "uniqueItems": true,
+          "description": "Filter by node types"
+        },
+        "dateRange": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Start date for filtering"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time", 
+              "description": "End date for filtering"
+            }
+          },
+          "additionalProperties": false
+        },
+        "minActivityLevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum activity level for topics"
+        },
+        "minMessageCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum message count for persons"
+        }
+      },
+      "additionalProperties": false
+    },
+    "options": {
+      "type": "object",
+      "description": "Search options",
+      "properties": {
+        "includeMetadata": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include search metadata in response"
+        },
+        "highlightMatches": {
+          "type": "boolean",
+          "default": false,
+          "description": "Highlight matching text in results"
+        },
+        "fuzzySearch": {
+          "type": "boolean", 
+          "default": false,
+          "description": "Enable fuzzy matching"
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5,
+          "description": "Similarity threshold for semantic search"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["query"],
+  "additionalProperties": false
+}

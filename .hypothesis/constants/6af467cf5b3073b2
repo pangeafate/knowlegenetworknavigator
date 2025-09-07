@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/api/metrics_endpoints.py
+# hypothesis_version: 6.138.14
+
+[200, 201, 400, 422, 500, 503, ',', '/api', '/metrics', '/metrics/dashboard', '/metrics/test', '0', 'Invalid metric data', 'Metrics unavailable', 'Validation error', 'cache-control', 'content', 'description', 'detail', 'error', 'expires', 'metrics', 'model', 'no-cache', 'text/plain']

@@ -1,0 +1,1 @@
+"""Snapshot tests for critical user journeys."""

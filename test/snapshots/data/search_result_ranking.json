@@ -1,0 +1,86 @@
+{
+  "ranking_algorithm": {
+    "name": "hybrid_semantic_graph",
+    "parameters": {
+      "author_expertise_boost": 0.1,
+      "graph_centrality_weight": 0.25,
+      "semantic_weight": 0.6,
+      "temporal_decay_weight": 0.15,
+      "thread_context_bonus": 0.05
+    },
+    "version": "2.1"
+  },
+  "ranking_statistics": {
+    "diversity_score": 0.78,
+    "final_results": 3,
+    "passed_semantic_threshold": 47,
+    "score_distribution": {
+      "excellent": 1,
+      "fair": 1,
+      "good": 1
+    },
+    "total_candidates": 1500
+  },
+  "scored_results": [
+    {
+      "author": "alice",
+      "content": "I've been working on ML algorithms in Python",
+      "id": "msg_001",
+      "ranking_factors": {
+        "central_in_graph": true,
+        "expert_author": true,
+        "high_semantic_match": true,
+        "in_active_thread": true,
+        "recent_message": true
+      },
+      "scores": {
+        "author_expertise": 0.89,
+        "final_score": 0.87,
+        "graph_centrality": 0.76,
+        "semantic_similarity": 0.92,
+        "temporal_relevance": 0.85,
+        "thread_context": 0.72
+      }
+    },
+    {
+      "author": "bob",
+      "content": "Check out this Python library for machine learning",
+      "id": "msg_005",
+      "ranking_factors": {
+        "central_in_graph": false,
+        "expert_author": true,
+        "high_semantic_match": true,
+        "in_active_thread": true,
+        "recent_message": false
+      },
+      "scores": {
+        "author_expertise": 0.76,
+        "final_score": 0.81,
+        "graph_centrality": 0.65,
+        "semantic_similarity": 0.87,
+        "temporal_relevance": 0.78,
+        "thread_context": 0.68
+      }
+    },
+    {
+      "author": "charlie",
+      "content": "Machine learning preprocessing in Python is crucial",
+      "id": "msg_012",
+      "ranking_factors": {
+        "central_in_graph": false,
+        "expert_author": false,
+        "high_semantic_match": true,
+        "in_active_thread": false,
+        "recent_message": false
+      },
+      "scores": {
+        "author_expertise": 0.62,
+        "final_score": 0.71,
+        "graph_centrality": 0.45,
+        "semantic_similarity": 0.83,
+        "temporal_relevance": 0.45,
+        "thread_context": 0.55
+      }
+    }
+  ]
+}

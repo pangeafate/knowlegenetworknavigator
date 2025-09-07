@@ -1,0 +1,35 @@
+{
+  "errors": [],
+  "export_metadata": {
+    "processing_errors": 0,
+    "service_messages": 0,
+    "total_messages": 1,
+    "unique_participants": 1,
+    "user_messages": 1
+  },
+  "export_summary": {
+    "failed_processing": 0,
+    "processed_successfully": 1,
+    "success": true
+  },
+  "messages": [
+    {
+      "author": "Unknown User",
+      "content": "Message with missing metadata",
+      "id": "<ID:8328>",
+      "type": "user"
+    }
+  ],
+  "participants": [
+    "Unknown User"
+  ],
+  "statistics": {
+    "message_types": {
+      "service": 0,
+      "user": 1
+    },
+    "messages_by_author": {
+      "Unknown User": 1
+    }
+  }
+}

@@ -1,0 +1,1016 @@
+"""
+Data builders for complex test scenarios using the Builder pattern.
+
+Provides builders that combine multiple factories to create realistic
+complex test scenarios with proper relationships and constraints.
+"""
+import random
+import math
+from dataclasses import dataclass, field
+from datetime import datetime, timezone, timedelta
+from typing import List, Dict, Any, Optional, Tuple, Set
+from enum import Enum
+
+import numpy as np
+
+from test.factories.message_factory import MessageFactory
+from test.factories.person_factory import PersonFactory
+from test.factories.embedding_factory import EmbeddingFactory
+from src.domain.entities.message import Message
+from src.domain.entities.person import Person
+from src.domain.enums.message_type import MessageType
+from src.infrastructure.databases.qdrant.vector_models import MessageVector, PersonVector
+
+
+@dataclass
+class ConversationResult:
+    """Result of building a conversation."""
+    messages: List[Message]
+    participants: List[Person]
+    topic: str
+    duration_hours: float
+    message_vectors: List[MessageVector] = field(default_factory=list)
+    
+    def get_message_by_author(self, author: str) -> List[Message]:
+        return [msg for msg in self.messages if msg.author == author]
+    
+    def get_chronological_flow(self) -> List[Message]:
+        return sorted(self.messages, key=lambda m: m.timestamp)
+
+
+@dataclass
+class KnowledgeGraphResult:
+    """Result of building a knowledge graph."""
+    people: List[Person]
+    expertise_domains: List[str]
+    knowledge_edges: List['KnowledgeEdge']
+    prerequisite_edges: List['PrerequisiteEdge']
+    milestones: List[str] = field(default_factory=list)
+    start_concept: str = ""
+    end_concept: str = ""
+    clustering_coefficient: float = 0.0
+    average_path_length: float = 0.0
+    
+    def get_concept_difficulty(self, concept: str) -> float:
+        """Get difficulty level of a concept (0.0 to 1.0)."""
+        return hash(concept) % 100 / 100.0
+
+
+@dataclass
+class KnowledgeEdge:
+    """Edge representing knowledge transfer."""
+    from_person: str
+    to_person: str
+    domain: str
+    strength: float
+
+
+@dataclass
+class PrerequisiteEdge:
+    """Edge representing prerequisite relationship."""
+    from_concept: str
+    to_concept: str
+    necessity: float  # 0.0 to 1.0
+
+
+@dataclass
+class UserJourneyResult:
+    """Result of building a user journey."""
+    stages: List[str]
+    user_type: str
+    stage_timestamps: Dict[str, datetime]
+    success_paths: List[List[str]]
+    failure_points: List[str]
+    shortcuts_used: List[str] = field(default_factory=list)
+    advanced_features: List[str] = field(default_factory=list)
+    
+    def get_stage_timestamp(self, stage: str) -> datetime:
+        return self.stage_timestamps.get(stage, datetime.now(timezone.utc))
+    
+    def get_stage_durations(self) -> List[timedelta]:
+        sorted_stages = sorted(self.stage_timestamps.items(), key=lambda x: x[1])
+        durations = []
+        for i in range(1, len(sorted_stages)):
+            duration = sorted_stages[i][1] - sorted_stages[i-1][1]
+            durations.append(duration)
+        return durations
+    
+    def get_total_duration(self) -> timedelta:
+        if not self.stage_timestamps:
+            return timedelta()
+        earliest = min(self.stage_timestamps.values())
+        latest = max(self.stage_timestamps.values())
+        return latest - earliest
+
+
+@dataclass
+class SemanticCluster:
+    """A cluster of related vectors."""
+    name: str
+    vectors: List[List[float]]
+    center: List[float]
+    
+    def calculate_pairwise_similarities(self) -> List[float]:
+        similarities = []
+        for i in range(len(self.vectors)):
+            for j in range(i+1, len(self.vectors)):
+                sim = np.dot(self.vectors[i], self.vectors[j])
+                similarities.append(sim)
+        return similarities
+
+
+@dataclass
+class EmbeddingSpaceResult:
+    """Result of building an embedding space."""
+    dimensions: int
+    clusters: List[SemanticCluster]
+    progression_vectors: List[List[float]] = field(default_factory=list)
+    start_vector: List[float] = field(default_factory=list)
+    end_vector: List[float] = field(default_factory=list)
+    branching_paths: Dict[str, List[List[float]]] = field(default_factory=dict)
+    message_vectors: List[MessageVector] = field(default_factory=list)
+    
+    def calculate_similarity(self, vec1: List[float], vec2: List[float]) -> float:
+        return float(np.dot(vec1, vec2))
+    
+    def calculate_inter_cluster_similarities(self) -> List[float]:
+        similarities = []
+        for i in range(len(self.clusters)):
+            for j in range(i+1, len(self.clusters)):
+                sim = self.calculate_similarity(self.clusters[i].center, self.clusters[j].center)
+                similarities.append(sim)
+        return similarities
+
+
+@dataclass
+class TestScenarioResult:
+    """Result of building a complete test scenario."""
+    type: str
+    test_messages: List[Message] = field(default_factory=list)
+    test_users: List[Person] = field(default_factory=list)
+    test_vectors: List[List[float]] = field(default_factory=list)
+    message_frequency_distribution: Dict[str, float] = field(default_factory=dict)
+    user_activity_patterns: Dict[str, Any] = field(default_factory=dict)
+    memory_constraints: Dict[str, Any] = field(default_factory=dict)
+    performance_requirements: Dict[str, Any] = field(default_factory=dict)
+    expected_outcomes: List[str] = field(default_factory=list)
+    load_pattern: str = ""
+    ramp_up_duration: timedelta = field(default_factory=timedelta)
+    performance_targets: Dict[str, float] = field(default_factory=dict)
+    edge_cases: List[str] = field(default_factory=list)
+    error_conditions: List[str] = field(default_factory=list)
+    recovery_expectations: List[str] = field(default_factory=list)
+    test_data: Dict[str, List[Any]] = field(default_factory=dict)
+
+
+class ConversationBuilder:
+    """Builder for complex conversation scenarios."""
+    
+    def __init__(self):
+        self._topic = "General discussion"
+        self._participants = 3
+        self._duration_hours = 1.0
+        self._expertise_levels = {"intermediate": 3}
+        self._message_types = {"discussion": 1.0}
+        self._languages = ["en"]
+        self._has_translation = False
+        self._conflict_pattern = None
+        self._emotional_progression = None
+    
+    def with_topic(self, topic: str) -> 'ConversationBuilder':
+        self._topic = topic
+        return self
+    
+    def with_participants(self, count: int) -> 'ConversationBuilder':
+        self._participants = count
+        return self
+    
+    def with_duration_hours(self, hours: float) -> 'ConversationBuilder':
+        self._duration_hours = hours
+        return self
+    
+    def with_expertise_levels(self, levels: Dict[str, int]) -> 'ConversationBuilder':
+        self._expertise_levels = levels
+        return self
+    
+    def with_message_types(self, types: Dict[str, float]) -> 'ConversationBuilder':
+        self._message_types = types
+        return self
+    
+    def with_languages(self, languages: List[str]) -> 'ConversationBuilder':
+        self._languages = languages
+        return self
+    
+    def with_translation_patterns(self) -> 'ConversationBuilder':
+        self._has_translation = True
+        return self
+    
+    def with_conflict_pattern(self, pattern: str) -> 'ConversationBuilder':
+        self._conflict_pattern = pattern
+        return self
+    
+    def with_emotional_progression(self, start: str, middle: str, end: str) -> 'ConversationBuilder':
+        self._emotional_progression = (start, middle, end)
+        return self
+    
+    def build(self) -> ConversationResult:
+        """Build the conversation with all specified parameters."""
+        # Create participants with expertise levels
+        participants = self._create_participants()
+        
+        # Calculate message count based on duration
+        base_messages_per_hour = 15
+        total_messages = int(self._duration_hours * base_messages_per_hour * self._participants / 3)
+        
+        # Generate messages with specified characteristics
+        messages = self._generate_messages(participants, total_messages)
+        
+        # Create embeddings if needed
+        message_vectors = self._create_message_vectors(messages)
+        
+        return ConversationResult(
+            messages=messages,
+            participants=participants,
+            topic=self._topic,
+            duration_hours=self._duration_hours,
+            message_vectors=message_vectors
+        )
+    
+    def _create_participants(self) -> List[Person]:
+        participants = []
+        
+        # Create participants with different expertise levels
+        for level, count in self._expertise_levels.items():
+            for i in range(count):
+                if level == "expert":
+                    person = PersonFactory.create_with_activity_pattern(1, "heavy_user")[0]
+                elif level == "beginner":
+                    person = PersonFactory.create_with_activity_pattern(1, "new_user")[0]
+                else:  # intermediate
+                    person = PersonFactory.create_with_activity_pattern(1, "occasional")[0]
+                participants.append(person)
+        
+        return participants
+    
+    def _generate_messages(self, participants: List[Person], count: int) -> List[Message]:
+        messages = []
+        current_time = datetime.now(timezone.utc) - timedelta(hours=self._duration_hours)
+        time_increment = timedelta(hours=self._duration_hours) / count
+        
+        # Determine content types based on message types
+        content_types = []
+        for msg_type, weight in self._message_types.items():
+            content_types.extend([msg_type] * int(weight * count))
+        
+        # Pad or trim to exact count
+        while len(content_types) < count:
+            content_types.append("discussion")
+        content_types = content_types[:count]
+        
+        for i in range(count):
+            author = random.choice(participants).name
+            content_type = content_types[i] if i < len(content_types) else "discussion"
+            
+            # Generate content based on type and topic
+            content = self._generate_topic_content(content_type, i)
+            
+            # Handle multilingual content
+            if len(self._languages) > 1:
+                language = random.choice(self._languages)
+                content = self._localize_content(content, language)
+            
+            # Handle conflict and emotional progression
+            if self._conflict_pattern and self._emotional_progression:
+                content = self._apply_emotional_context(content, i, count)
+            
+            message = Message(
+                id=f"msg_{i:04d}",
+                content=content,
+                timestamp=current_time + (time_increment * i),
+                author=author,
+                message_type=MessageType.USER
+            )
+            messages.append(message)
+        
+        return messages
+    
+    def _generate_topic_content(self, content_type: str, index: int) -> str:
+        topic_lower = self._topic.lower()
+        
+        if content_type == "question":
+            if "python" in topic_lower:
+                questions = [
+                    "How do you handle async exceptions?",
+                    "What's the difference between async and await?",
+                    "Best practices for asyncio task management?",
+                    "How to debug async code effectively?"
+                ]
+            else:
+                questions = [
+                    f"What do you think about {self._topic}?",
+                    f"Can someone explain {self._topic}?",
+                    f"Any experience with {self._topic}?",
+                    f"Best resources for {self._topic}?"
+                ]
+            return random.choice(questions)
+        
+        elif content_type == "answer":
+            if "python" in topic_lower:
+                answers = [
+                    "You can use try-except blocks with async functions",
+                    "async defines a coroutine, await calls it",
+                    "Use asyncio.create_task() for concurrent execution",
+                    "AsyncIO debug mode is very helpful"
+                ]
+            else:
+                answers = [
+                    f"In my experience with {self._topic}...",
+                    f"I've found that {self._topic} works best when...",
+                    f"The key to {self._topic} is...",
+                    f"Here's how I approach {self._topic}..."
+                ]
+            return random.choice(answers)
+        
+        else:  # discussion
+            if "python" in topic_lower:
+                discussions = [
+                    "Async programming has really changed how I write Python",
+                    "The learning curve for asyncio is steep but worth it",
+                    "I prefer using async frameworks like FastAPI",
+                    "Debugging async code takes practice"
+                ]
+            else:
+                discussions = [
+                    f"Interesting points about {self._topic}",
+                    f"I've been working with {self._topic} lately",
+                    f"The community around {self._topic} is great",
+                    f"Latest developments in {self._topic}"
+                ]
+            return random.choice(discussions)
+    
+    def _localize_content(self, content: str, language: str) -> str:
+        if language == "es":
+            translations = {
+                "How do you": "Cómo se",
+                "What's": "Qué es",
+                "thanks": "gracias",
+                "hello": "hola"
+            }
+            for en, es in translations.items():
+                content = content.replace(en, es)
+        elif language == "fr":
+            translations = {
+                "How do you": "Comment",
+                "What's": "Qu'est-ce que",
+                "thanks": "merci",
+                "hello": "bonjour"
+            }
+            for en, fr in translations.items():
+                content = content.replace(en, fr)
+        
+        return content
+    
+    def _apply_emotional_context(self, content: str, index: int, total: int) -> str:
+        if not self._emotional_progression:
+            return content
+        
+        start, middle, end = self._emotional_progression
+        progress = index / total
+        
+        if progress < 0.3:  # Start phase
+            if start == "neutral":
+                return content
+        elif progress < 0.7:  # Middle phase
+            if middle == "heated":
+                conflict_words = ["disagree", "wrong", "but actually", "however"]
+                if random.random() < 0.3:
+                    content = f"{random.choice(conflict_words)}, {content.lower()}"
+        else:  # End phase
+            if end == "resolved":
+                resolution_words = ["I agree", "good point", "that makes sense", "compromise"]
+                if random.random() < 0.3:
+                    content = f"{random.choice(resolution_words)}, {content.lower()}"
+        
+        return content
+    
+    def _create_message_vectors(self, messages: List[Message]) -> List[MessageVector]:
+        vectors = []
+        for message in messages:
+            vector = EmbeddingFactory.create_message_vector(
+                message_id=message.id,
+                content=message.content,
+                author=message.author,
+                timestamp=message.timestamp,
+                semantic_content=self._topic.lower().replace(" ", "_")
+            )
+            vectors.append(vector)
+        return vectors
+
+
+class KnowledgeGraphBuilder:
+    """Builder for knowledge graph scenarios."""
+    
+    def __init__(self):
+        self._people_count = 10
+        self._expertise_domains = ["general"]
+        self._collaboration_pattern = "random"
+        self._has_knowledge_transfer = False
+        self._learning_path = None
+        self._milestones = []
+        self._has_prerequisites = False
+        self._has_difficulty = False
+    
+    def with_people(self, count: int) -> 'KnowledgeGraphBuilder':
+        self._people_count = count
+        return self
+    
+    def with_expertise_domains(self, domains: List[str]) -> 'KnowledgeGraphBuilder':
+        self._expertise_domains = domains
+        return self
+    
+    def with_collaboration_patterns(self, pattern: str) -> 'KnowledgeGraphBuilder':
+        self._collaboration_pattern = pattern
+        return self
+    
+    def with_knowledge_transfer_edges(self) -> 'KnowledgeGraphBuilder':
+        self._has_knowledge_transfer = True
+        return self
+    
+    def with_learning_path(self, start: str, end: str) -> 'KnowledgeGraphBuilder':
+        self._learning_path = (start, end)
+        return self
+    
+    def with_milestones(self, milestones: List[str]) -> 'KnowledgeGraphBuilder':
+        self._milestones = milestones
+        return self
+    
+    def with_prerequisite_relationships(self) -> 'KnowledgeGraphBuilder':
+        self._has_prerequisites = True
+        return self
+    
+    def with_difficulty_progression(self) -> 'KnowledgeGraphBuilder':
+        self._has_difficulty = True
+        return self
+    
+    def from_user_journey(self, journey: 'UserJourneyResult') -> 'KnowledgeGraphBuilder':
+        self._milestones = journey.stages
+        return self
+    
+    def with_learning_relationships(self) -> 'KnowledgeGraphBuilder':
+        self._has_prerequisites = True
+        return self
+    
+    def build(self) -> KnowledgeGraphResult:
+        # Create people with expertise
+        people = self._create_expert_people()
+        
+        # Create knowledge transfer edges
+        knowledge_edges = []
+        if self._has_knowledge_transfer:
+            knowledge_edges = self._create_knowledge_edges(people)
+        
+        # Create prerequisite relationships
+        prerequisite_edges = []
+        if self._has_prerequisites:
+            prerequisite_edges = self._create_prerequisite_edges()
+        
+        # Calculate graph properties
+        clustering_coeff = self._calculate_clustering_coefficient()
+        avg_path_length = self._calculate_average_path_length()
+        
+        start_concept = self._learning_path[0] if self._learning_path else ""
+        end_concept = self._learning_path[1] if self._learning_path else ""
+        
+        return KnowledgeGraphResult(
+            people=people,
+            expertise_domains=self._expertise_domains,
+            knowledge_edges=knowledge_edges,
+            prerequisite_edges=prerequisite_edges,
+            milestones=self._milestones,
+            start_concept=start_concept,
+            end_concept=end_concept,
+            clustering_coefficient=clustering_coeff,
+            average_path_length=avg_path_length
+        )
+    
+    def _create_expert_people(self) -> List[Person]:
+        people = []
+        for i in range(self._people_count):
+            # Assign expertise domains
+            domain_count = random.randint(1, min(3, len(self._expertise_domains)))
+            person_domains = random.sample(self._expertise_domains, domain_count)
+            
+            person = PersonFactory.create_with_expertise(1, person_domains[0])[0]
+            # Add additional domains to expertise_areas if person has them
+            if hasattr(person, 'expertise_areas'):
+                person.expertise_areas.extend(person_domains[1:])
+            
+            people.append(person)
+        
+        return people
+    
+    def _create_knowledge_edges(self, people: List[Person]) -> List[KnowledgeEdge]:
+        edges = []
+        
+        for domain in self._expertise_domains:
+            # Find experts and learners in this domain
+            domain_people = [p for p in people if hasattr(p, 'expertise_areas') and domain in getattr(p, 'expertise_areas', [])]
+            
+            # Create knowledge transfer edges
+            for expert in domain_people:
+                # Expert might teach others
+                potential_learners = [p for p in people if p != expert]
+                learner_count = random.randint(1, min(3, len(potential_learners)))
+                learners = random.sample(potential_learners, learner_count)
+                
+                for learner in learners:
+                    strength = random.uniform(0.3, 1.0)
+                    edge = KnowledgeEdge(
+                        from_person=expert.user_id,
+                        to_person=learner.user_id,
+                        domain=domain,
+                        strength=strength
+                    )
+                    edges.append(edge)
+        
+        return edges
+    
+    def _create_prerequisite_edges(self) -> List[PrerequisiteEdge]:
+        edges = []
+        
+        if not self._milestones:
+            return edges
+        
+        # Create prerequisite chain
+        for i in range(len(self._milestones) - 1):
+            necessity = random.uniform(0.7, 1.0)  # High necessity for sequential learning
+            edge = PrerequisiteEdge(
+                from_concept=self._milestones[i],
+                to_concept=self._milestones[i + 1],
+                necessity=necessity
+            )
+            edges.append(edge)
+        
+        # Add some additional cross-prerequisites
+        if len(self._milestones) > 3:
+            for i in range(len(self._milestones) - 2):
+                if random.random() < 0.3:  # 30% chance of skip-level prerequisite
+                    necessity = random.uniform(0.3, 0.7)
+                    edge = PrerequisiteEdge(
+                        from_concept=self._milestones[i],
+                        to_concept=self._milestones[i + 2],
+                        necessity=necessity
+                    )
+                    edges.append(edge)
+        
+        return edges
+    
+    def _calculate_clustering_coefficient(self) -> float:
+        if self._collaboration_pattern == "small_world":
+            return random.uniform(0.4, 0.8)
+        elif self._collaboration_pattern == "dense":
+            return random.uniform(0.7, 0.9)
+        else:
+            return random.uniform(0.1, 0.4)
+    
+    def _calculate_average_path_length(self) -> float:
+        if self._collaboration_pattern == "small_world":
+            return random.uniform(2.5, 4.0)
+        elif self._collaboration_pattern == "star":
+            return random.uniform(2.0, 2.5)
+        else:
+            return random.uniform(3.0, 6.0)
+
+
+class UserJourneyBuilder:
+    """Builder for user journey scenarios."""
+    
+    def __init__(self):
+        self._user_type = "general"
+        self._journey_stages = ["start", "end"]
+        self._has_realistic_timing = False
+        self._has_branches = False
+        self._workflow_pattern = None
+        self._has_shortcuts = False
+        self._has_advanced_features = False
+    
+    def with_user_type(self, user_type: str) -> 'UserJourneyBuilder':
+        self._user_type = user_type
+        return self
+    
+    def with_journey_stages(self, stages: List[str]) -> 'UserJourneyBuilder':
+        self._journey_stages = stages
+        return self
+    
+    def with_realistic_timing(self) -> 'UserJourneyBuilder':
+        self._has_realistic_timing = True
+        return self
+    
+    def with_success_failure_branches(self) -> 'UserJourneyBuilder':
+        self._has_branches = True
+        return self
+    
+    def with_workflow_pattern(self, pattern: str) -> 'UserJourneyBuilder':
+        self._workflow_pattern = pattern
+        return self
+    
+    def with_shortcuts_and_optimizations(self) -> 'UserJourneyBuilder':
+        self._has_shortcuts = True
+        return self
+    
+    def with_advanced_features(self) -> 'UserJourneyBuilder':
+        self._has_advanced_features = True
+        return self
+    
+    def build(self) -> UserJourneyResult:
+        # Create stage timestamps
+        stage_timestamps = self._create_stage_timestamps()
+        
+        # Create success/failure paths
+        success_paths, failure_points = self._create_paths()
+        
+        # Create shortcuts and advanced features
+        shortcuts = []
+        advanced_features = []
+        
+        if self._has_shortcuts:
+            shortcuts = self._create_shortcuts()
+        
+        if self._has_advanced_features:
+            advanced_features = self._create_advanced_features()
+        
+        return UserJourneyResult(
+            stages=self._journey_stages,
+            user_type=self._user_type,
+            stage_timestamps=stage_timestamps,
+            success_paths=success_paths,
+            failure_points=failure_points,
+            shortcuts_used=shortcuts,
+            advanced_features=advanced_features
+        )
+    
+    def _create_stage_timestamps(self) -> Dict[str, datetime]:
+        timestamps = {}
+        current_time = datetime.now(timezone.utc)
+        
+        for i, stage in enumerate(self._journey_stages):
+            if self._user_type == "power_user":
+                # Power users are faster
+                time_increment = timedelta(minutes=random.randint(5, 30))
+            elif self._user_type == "new_developer":
+                # New users take longer
+                time_increment = timedelta(hours=random.randint(1, 24))
+            else:
+                time_increment = timedelta(hours=random.randint(1, 8))
+            
+            current_time += time_increment
+            timestamps[stage] = current_time
+        
+        return timestamps
+    
+    def _create_paths(self) -> Tuple[List[List[str]], List[str]]:
+        success_paths = []
+        failure_points = []
+        
+        if self._has_branches:
+            # Create main success path
+            success_paths.append(self._journey_stages.copy())
+            
+            # Create alternative success path
+            if len(self._journey_stages) > 2:
+                alt_path = self._journey_stages[:2] + ["alternative"] + self._journey_stages[2:]
+                success_paths.append(alt_path)
+            
+            # Create failure points
+            for i, stage in enumerate(self._journey_stages[1:-1], 1):
+                if random.random() < 0.3:  # 30% chance of failure point
+                    failure_points.append(f"{stage}_failure")
+        
+        return success_paths, failure_points
+    
+    def _create_shortcuts(self) -> List[str]:
+        shortcuts = [
+            "keyboard_shortcut_usage",
+            "bulk_operations",
+            "template_usage",
+            "automation_features",
+            "advanced_search"
+        ]
+        
+        # Power users use more shortcuts
+        if self._user_type == "power_user":
+            return random.sample(shortcuts, random.randint(3, len(shortcuts)))
+        else:
+            return random.sample(shortcuts, random.randint(1, 3))
+    
+    def _create_advanced_features(self) -> List[str]:
+        features = [
+            "custom_configurations",
+            "api_integrations", 
+            "advanced_analytics",
+            "batch_processing",
+            "custom_scripts"
+        ]
+        
+        if self._user_type == "power_user":
+            return random.sample(features, random.randint(2, len(features)))
+        else:
+            return random.sample(features, random.randint(0, 2))
+
+
+class EmbeddingSpaceBuilder:
+    """Builder for embedding space scenarios."""
+    
+    def __init__(self):
+        self._dimensions = 768
+        self._cluster_names = ["general"]
+        self._cluster_separation = 0.5
+        self._intra_cluster_similarity = 0.8
+        self._noise_level = 0.1
+        self._progression = None
+        self._progression_steps = 5
+        self._branching_paths = {}
+        self._conversation = None
+        self._semantic_coherence = False
+    
+    def with_dimensions(self, dimensions: int) -> 'EmbeddingSpaceBuilder':
+        self._dimensions = dimensions
+        return self
+    
+    def with_semantic_clusters(self, cluster_names: List[str]) -> 'EmbeddingSpaceBuilder':
+        self._cluster_names = cluster_names
+        return self
+    
+    def with_cluster_separation(self, separation: float) -> 'EmbeddingSpaceBuilder':
+        self._cluster_separation = separation
+        return self
+    
+    def with_intra_cluster_similarity(self, similarity: float) -> 'EmbeddingSpaceBuilder':
+        self._intra_cluster_similarity = similarity
+        return self
+    
+    def with_realistic_noise(self, noise_level: float) -> 'EmbeddingSpaceBuilder':
+        self._noise_level = noise_level
+        return self
+    
+    def with_semantic_progression(self, start: str, end: str) -> 'EmbeddingSpaceBuilder':
+        self._progression = (start, end)
+        return self
+    
+    def with_progression_steps(self, steps: int) -> 'EmbeddingSpaceBuilder':
+        self._progression_steps = steps
+        return self
+    
+    def with_branching_paths(self, paths: List[str]) -> 'EmbeddingSpaceBuilder':
+        for path in paths:
+            self._branching_paths[path] = []
+        return self
+    
+    def from_conversation(self, conversation: ConversationResult) -> 'EmbeddingSpaceBuilder':
+        self._conversation = conversation
+        return self
+    
+    def with_semantic_coherence(self) -> 'EmbeddingSpaceBuilder':
+        self._semantic_coherence = True
+        return self
+    
+    def build(self) -> EmbeddingSpaceResult:
+        # Create semantic clusters
+        clusters = self._create_semantic_clusters()
+        
+        # Create progression vectors if specified
+        progression_vectors = []
+        start_vector = []
+        end_vector = []
+        
+        if self._progression:
+            progression_vectors = EmbeddingFactory.create_semantic_progression(
+                self._progression[0], self._progression[1], self._progression_steps
+            )
+            start_vector = progression_vectors[0] if progression_vectors else []
+            end_vector = progression_vectors[-1] if progression_vectors else []
+        
+        # Create branching paths
+        branching_paths = {}
+        for path_name in self._branching_paths.keys():
+            if start_vector:
+                path_vectors = EmbeddingFactory.create_similar_vectors(
+                    start_vector, 5, (0.6, 0.8)
+                )
+                branching_paths[path_name] = path_vectors
+        
+        # Create message vectors if from conversation
+        message_vectors = []
+        if self._conversation and self._semantic_coherence:
+            message_vectors = EmbeddingFactory.create_conversation_embeddings(
+                thread_id="conversation_thread",
+                message_count=len(self._conversation.messages)
+            )
+        
+        return EmbeddingSpaceResult(
+            dimensions=self._dimensions,
+            clusters=clusters,
+            progression_vectors=progression_vectors,
+            start_vector=start_vector,
+            end_vector=end_vector,
+            branching_paths=branching_paths,
+            message_vectors=message_vectors
+        )
+    
+    def _create_semantic_clusters(self) -> List[SemanticCluster]:
+        clusters = []
+        
+        for cluster_name in self._cluster_names:
+            # Create cluster center
+            center = EmbeddingFactory.create_normalized_vector(self._dimensions)
+            
+            # Create vectors around center
+            vector_count = random.randint(8, 20)
+            similarity_range = (self._intra_cluster_similarity - 0.1, 
+                              self._intra_cluster_similarity + 0.1)
+            cluster_vectors = EmbeddingFactory.create_similar_vectors(
+                center, vector_count, similarity_range
+            )
+            
+            cluster = SemanticCluster(
+                name=cluster_name,
+                vectors=cluster_vectors,
+                center=center
+            )
+            clusters.append(cluster)
+        
+        return clusters
+
+
+class TestScenarioBuilder:
+    """Builder for complete test scenarios."""
+    
+    def __init__(self):
+        self._scenario_type = "general"
+        self._data_volume = "small"
+        self._has_realistic_behavior = False
+        self._has_system_constraints = False
+        self._has_expected_outcomes = False
+        self._load_patterns = "constant"
+        self._performance_targets = {}
+        self._edge_cases = []
+        self._has_error_conditions = False
+        self._has_recovery_expectations = False
+    
+    def with_scenario_type(self, scenario_type: str) -> 'TestScenarioBuilder':
+        self._scenario_type = scenario_type
+        return self
+    
+    def with_test_data_volume(self, volume: str) -> 'TestScenarioBuilder':
+        self._data_volume = volume
+        return self
+    
+    def with_realistic_user_behavior(self) -> 'TestScenarioBuilder':
+        self._has_realistic_behavior = True
+        return self
+    
+    def with_system_constraints(self) -> 'TestScenarioBuilder':
+        self._has_system_constraints = True
+        return self
+    
+    def with_expected_outcomes(self) -> 'TestScenarioBuilder':
+        self._has_expected_outcomes = True
+        return self
+    
+    def with_load_patterns(self, pattern: str) -> 'TestScenarioBuilder':
+        self._load_patterns = pattern
+        return self
+    
+    def with_performance_targets(self, targets: Dict[str, float]) -> 'TestScenarioBuilder':
+        self._performance_targets = targets
+        return self
+    
+    def with_edge_cases(self, edge_cases: List[str]) -> 'TestScenarioBuilder':
+        self._edge_cases = edge_cases
+        return self
+    
+    def with_error_conditions(self) -> 'TestScenarioBuilder':
+        self._has_error_conditions = True
+        return self
+    
+    def with_recovery_expectations(self) -> 'TestScenarioBuilder':
+        self._has_recovery_expectations = True
+        return self
+    
+    def build(self) -> TestScenarioResult:
+        # Determine data volumes
+        volume_mapping = {
+            "small": (50, 5, 100),
+            "medium": (500, 20, 1000),
+            "large": (5000, 100, 10000)
+        }
+        message_count, user_count, vector_count = volume_mapping.get(self._data_volume, (50, 5, 100))
+        
+        # Create test data
+        test_messages = MessageFactory.create_batch(message_count)
+        test_users = PersonFactory.create_batch(user_count)
+        test_vectors = EmbeddingFactory.create_realistic_embedding_batch(vector_count)
+        
+        # Create behavior patterns
+        message_frequency_distribution = {}
+        user_activity_patterns = {}
+        
+        if self._has_realistic_behavior:
+            message_frequency_distribution = self._create_frequency_distribution()
+            user_activity_patterns = self._create_activity_patterns()
+        
+        # Create system constraints
+        memory_constraints = {}
+        performance_requirements = {}
+        
+        if self._has_system_constraints:
+            memory_constraints = {"max_memory_mb": 1024, "gc_threshold": 0.8}
+            performance_requirements = {"max_latency_ms": 100, "min_throughput": 1000}
+        
+        # Create expected outcomes
+        expected_outcomes = []
+        if self._has_expected_outcomes:
+            expected_outcomes = self._create_expected_outcomes()
+        
+        # Create load pattern details
+        ramp_up_duration = timedelta()
+        if self._load_patterns == "gradual_ramp_up":
+            ramp_up_duration = timedelta(minutes=10)
+        
+        # Create edge case data
+        test_data = {}
+        if self._edge_cases:
+            test_data = self._create_edge_case_data()
+        
+        # Create error conditions
+        error_conditions = []
+        recovery_expectations = []
+        
+        if self._has_error_conditions:
+            error_conditions = ["network_timeout", "memory_overflow", "invalid_input"]
+        
+        if self._has_recovery_expectations:
+            recovery_expectations = ["graceful_degradation", "automatic_retry", "error_logging"]
+        
+        return TestScenarioResult(
+            type=self._scenario_type,
+            test_messages=test_messages,
+            test_users=test_users,
+            test_vectors=test_vectors,
+            message_frequency_distribution=message_frequency_distribution,
+            user_activity_patterns=user_activity_patterns,
+            memory_constraints=memory_constraints,
+            performance_requirements=performance_requirements,
+            expected_outcomes=expected_outcomes,
+            load_pattern=self._load_patterns,
+            ramp_up_duration=ramp_up_duration,
+            performance_targets=self._performance_targets,
+            edge_cases=self._edge_cases,
+            error_conditions=error_conditions,
+            recovery_expectations=recovery_expectations,
+            test_data=test_data
+        )
+    
+    def _create_frequency_distribution(self) -> Dict[str, float]:
+        return {
+            "high_frequency": 0.1,
+            "medium_frequency": 0.6,
+            "low_frequency": 0.3
+        }
+    
+    def _create_activity_patterns(self) -> Dict[str, Any]:
+        return {
+            "peak_hours": [9, 10, 11, 14, 15, 16],
+            "low_activity_hours": [0, 1, 2, 3, 4, 5, 22, 23],
+            "weekly_pattern": "weekday_heavy",
+            "seasonal_variation": 0.2
+        }
+    
+    def _create_expected_outcomes(self) -> List[str]:
+        return [
+            "all_messages_processed",
+            "no_data_loss",
+            "performance_targets_met",
+            "proper_error_handling",
+            "resource_cleanup"
+        ]
+    
+    def _create_edge_case_data(self) -> Dict[str, List[Any]]:
+        data = {}
+        
+        for edge_case in self._edge_cases:
+            if edge_case == "empty_input":
+                data[edge_case] = [[], "", None, {}]
+            elif edge_case == "malformed_data":
+                data[edge_case] = [
+                    {"incomplete": "data"},
+                    "invalid json string",
+                    [1, 2, "mixed", None],
+                ]
+            elif edge_case == "memory_pressure":
+                # Create large data structures
+                large_list = list(range(10000))
+                large_dict = {f"key_{i}": f"value_{i}" * 100 for i in range(1000)}
+                data[edge_case] = [large_list, large_dict]
+        
+        return data

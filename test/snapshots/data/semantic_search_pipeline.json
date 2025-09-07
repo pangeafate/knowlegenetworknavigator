@@ -1,0 +1,122 @@
+{
+  "context_enrichment": {
+    "author_profiles": [
+      {
+        "engagement_score": 0.89,
+        "expertise_areas": [
+          "data-science",
+          "machine-learning",
+          "python"
+        ],
+        "message_count": 145,
+        "name": "Alice",
+        "user_id": "alice"
+      }
+    ],
+    "related_concepts": [
+      {
+        "concept": "data-preprocessing",
+        "frequency": 8,
+        "relevance": 0.72
+      },
+      {
+        "concept": "neural-networks",
+        "frequency": 12,
+        "relevance": 0.78
+      },
+      {
+        "concept": "scikit-learn",
+        "frequency": 15,
+        "relevance": 0.69
+      }
+    ],
+    "thread_context": [
+      {
+        "conversation_context": "Discussion about ML project implementation",
+        "message_id": "msg_001",
+        "thread_id": "thread_15",
+        "thread_messages": [
+          "msg_001",
+          "msg_002",
+          "msg_003"
+        ]
+      }
+    ]
+  },
+  "input_query": {
+    "processed_query": {
+      "normalized_text": "python machine learning algorithms",
+      "stemmed_tokens": [
+        "python",
+        "machin",
+        "learn",
+        "algorithm"
+      ],
+      "stop_words_removed": [
+        "python",
+        "machine",
+        "learning",
+        "algorithms"
+      ],
+      "tokens": [
+        "algorithms",
+        "learning",
+        "machine",
+        "python"
+      ]
+    },
+    "query_embedding": {
+      "dimension": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "raw_text": "python machine learning algorithms"
+  },
+  "vector_search_phase": {
+    "qdrant_query": {
+      "collection": "message_embeddings",
+      "limit": 50,
+      "query_vector": [
+        0.123,
+        -0.456,
+        0.789
+      ],
+      "score_threshold": 0.7,
+      "with_payload": true,
+      "with_vectors": false
+    },
+    "search_results": [
+      {
+        "id": "msg_001",
+        "payload": {
+          "author": "alice",
+          "content": "I've been working on ML algorithms in Python",
+          "message_type": "text"
+        },
+        "score": 0.92
+      },
+      {
+        "id": "msg_005",
+        "payload": {
+          "author": "bob",
+          "content": "Check out this Python library for machine learning",
+          "message_type": "text"
+        },
+        "score": 0.87
+      },
+      {
+        "id": "msg_012",
+        "payload": {
+          "author": "charlie",
+          "content": "Machine learning preprocessing in Python is crucial",
+          "message_type": "text"
+        },
+        "score": 0.83
+      }
+    ],
+    "search_statistics": {
+      "filtered_by_threshold": 47,
+      "results_returned": 3,
+      "total_candidates": 1500
+    }
+  }
+}

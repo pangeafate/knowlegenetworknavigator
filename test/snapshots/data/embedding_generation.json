@@ -1,0 +1,18 @@
+{
+  "complexity_score": 1.8,
+  "estimated_outputs": {
+    "message_embeddings": 3,
+    "profile_embeddings": 3
+  },
+  "plan_validation": {
+    "error_message": null,
+    "is_valid": true
+  },
+  "processing_steps": [
+    "validate_data",
+    "process_message_embeddings",
+    "build_person_profiles",
+    "validate_quality",
+    "finalize_results"
+  ]
+}

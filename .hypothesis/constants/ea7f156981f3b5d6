@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/presentation/web/graph_routes_refactored.py
+# hypothesis_version: 6.138.14
+
+[0.0, 0.5, 1.0, 400, 500, 1000, '/api/graph', '/api/graph/data', '/api/graph/search', '/graph', 'Invalid limit', 'Invalid node_type', 'Search failed', 'all', 'data', 'duration_ms', 'error', 'fallback', 'graph', 'graph.html', 'graph_service', 'limit', 'links', 'message', 'metadata', 'min_message_count', 'node_type', 'nodes', 'performance', 'person', 'provided', 'q', 'real', 'success', 'topic', 'type', 'valid_values']

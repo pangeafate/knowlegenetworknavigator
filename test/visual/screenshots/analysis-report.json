@@ -1,0 +1,42 @@
+{
+  "timestamp": "2025-09-07T05:27:21.211Z",
+  "url": "http://localhost:5001/graph",
+  "analysis": {
+    "canvasExists": false,
+    "webglSupported": false,
+    "sceneAnalysis": {
+      "sceneExists": true,
+      "childrenCount": 4,
+      "hasNodes": false,
+      "hasEdges": false,
+      "cameraPosition": null
+    },
+    "consoleLogs": [],
+    "networkResponses": [
+      {
+        "url": "http://localhost:5001/graph",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://unpkg.com/3d-force-graph@1.79.0/dist/3d-force-graph.min.js",
+        "status": 200,
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "url": "http://localhost:5001/static/css/graph.css",
+        "status": 304
+      },
+      {
+        "url": "http://localhost:5001/static/js/data-controller.js",
+        "status": 200,
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "url": "http://localhost:5001/static/js/graph-manager.js",
+        "status": 200,
+        "contentType": "text/javascript; charset=utf-8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "breadcrumb_trail": {
+    "current_depth": 3,
+    "levels": [
+      {
+        "action": "overview",
+        "active": false,
+        "label": "All Data"
+      },
+      {
+        "action": "search_results",
+        "active": false,
+        "label": "Search: 'python machine learning'"
+      },
+      {
+        "action": "message_focus",
+        "active": false,
+        "label": "Message: 'ML algorithms in Python'"
+      },
+      {
+        "action": "author_profile",
+        "active": true,
+        "label": "Author: Alice"
+      }
+    ],
+    "max_depth": 5
+  },
+  "current_view": {
+    "camera_position": {
+      "x": 150.5,
+      "y": 200.3,
+      "z": 300.0
+    },
+    "center_node": {
+      "id": "person_alice",
+      "type": "person"
+    },
+    "visible_edges": [
+      {
+        "highlighted": false,
+        "id": "replied_to_002",
+        "visibility": 0.5
+      },
+      {
+        "highlighted": true,
+        "id": "authored_001",
+        "visibility": 0.9
+      },
+      {
+        "highlighted": true,
+        "id": "authored_005",
+        "visibility": 0.9
+      }
+    ],
+    "visible_nodes": [
+      {
+        "highlighted": false,
+        "id": "person_bob",
+        "visibility": 0.6
+      },
+      {
+        "highlighted": false,
+        "id": "person_charlie",
+        "visibility": 0.4
+      },
+      {
+        "highlighted": true,
+        "id": "msg_001",
+        "visibility": 0.8
+      },
+      {
+        "highlighted": true,
+        "id": "msg_005",
+        "visibility": 0.8
+      },
+      {
+        "highlighted": true,
+        "id": "person_alice",
+        "visibility": 1.0
+      }
+    ],
+    "zoom_level": 2.5
+  },
+  "filter_state": {
+    "active_filters": {
+      "authors": [
+        "alice",
+        "bob"
+      ],
+      "content_type": [
+        "text",
+        "code"
+      ],
+      "expertise_areas": [
+        "machine-learning",
+        "python"
+      ],
+      "time_range": {}
+    },
+    "available_filters": {
+      "all_authors": [
+        "alice",
+        "bob",
+        "charlie",
+        "david"
+      ],
+      "all_expertise": [
+        "python",
+        "javascript",
+        "machine-learning",
+        "web-dev"
+      ],
+      "content_types": [
+        "text",
+        "code",
+        "image",
+        "link"
+      ]
+    }
+  },
+  "navigation_history": {
+    "can_go_back": true,
+    "can_go_forward": false,
+    "current_position": 2,
+    "history_stack": [
+      {
+        "action": "author_focus",
+        "center_node": "person_alice",
+        "context": "explore_author_alice",
+        "zoom_level": 2.5
+      },
+      {
+        "action": "node_focus",
+        "center_node": "msg_001",
+        "context": "clicked_message_001",
+        "zoom_level": 2.0
+      },
+      {
+        "action": "search_results_view",
+        "center_node": null,
+        "context": "python machine learning",
+        "zoom_level": 1.0
+      }
+    ]
+  }
+}

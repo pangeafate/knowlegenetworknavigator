@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/utils/service_fallback.py
+# hypothesis_version: 6.138.14
+
+['__len__', '__name__', 'data_count', 'failed_source', 'fallback_level', 'source_used', 'trying_next', 'unknown_source']

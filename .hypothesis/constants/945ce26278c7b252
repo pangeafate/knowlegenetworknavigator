@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/models.py
+# hypothesis_version: 6.138.14
+
+[100, '-', 'Active collections', 'Active connections', 'Alert channels', 'Alert message', 'Alert type', 'Average query time', 'CPU usage percentage', 'Idle connections', 'Maximum connections', 'Memory usage in MB', 'Metric labels', 'Metric name', 'Metric value', 'Queries per second', 'Request rate', 'Total collections', 'Total memory in MB', 'Total vectors count', 'Used memory in MB', '_', 'channels', 'counter', 'critical', 'degraded', 'email', 'error', 'gauge', 'healthy', 'histogram', 'info', 'name', 'neo4j', 'slack', 'type', 'unhealthy', 'warning', 'webhook']

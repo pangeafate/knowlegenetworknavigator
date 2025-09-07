@@ -1,0 +1,65 @@
+{
+  "fallback_suggestions": {
+    "popular_topics": [
+      {
+        "document_count": 456,
+        "topic": "machine learning"
+      },
+      {
+        "document_count": 234,
+        "topic": "web development"
+      },
+      {
+        "document_count": 189,
+        "topic": "data science"
+      }
+    ],
+    "related_searches": [
+      "artificial intelligence",
+      "blockchain technology",
+      "quantum computing basics"
+    ]
+  },
+  "query": {
+    "search_type": "semantic_similarity",
+    "text": "quantum computing cryptocurrency blockchain artificial intelligence",
+    "timestamp": "2024-09-07T10:30:00Z",
+    "vector_dimensions": 384
+  },
+  "results": [],
+  "search_analysis": {
+    "closest_matches": [
+      {
+        "below_threshold_reason": "partial_concept_match",
+        "content": "Artificial intelligence is transforming software development practices",
+        "document_id": "<ID:2376>",
+        "similarity_score": 0.672
+      },
+      {
+        "below_threshold_reason": "insufficient_semantic_overlap",
+        "content": "Blockchain technology has potential applications in data verification",
+        "document_id": "<ID:9260>",
+        "similarity_score": 0.634
+      }
+    ],
+    "suggested_adjustments": [
+      "Check if documents exist for these topics",
+      "Consider query expansion or synonyms",
+      "Lower similarity threshold to 0.6",
+      "Try individual query terms instead of combined query"
+    ]
+  },
+  "search_metadata": {
+    "max_results": 10,
+    "no_results_reason": "threshold_too_high",
+    "search_time_ms": 23,
+    "similarity_threshold": 0.8,
+    "total_documents": 2345,
+    "vector_index": "general_messages_index"
+  },
+  "search_quality": {
+    "query_complexity": "high",
+    "recommendation_confidence": 0.67,
+    "topic_coverage": "sparse"
+  }
+}

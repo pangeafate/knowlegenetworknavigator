@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/services/alert_manager.py
+# hypothesis_version: 6.138.14
+
+[100, 'cpu_percent', 'cpu_percent >', 'disk_usage_percent', 'disk_usage_percent >', 'email', 'message', 'neo4j_up', 'neo4j_up == 0', 'recipient', 'rule_name', 'severity', 'status', 'triggered_at', 'url', 'webhook']

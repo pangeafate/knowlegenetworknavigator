@@ -1,0 +1,13 @@
+{
+  "graph_metrics": {
+    "connected_components": 1,
+    "nodes_created": 6,
+    "relationships_created": 3
+  },
+  "storage_operations": {
+    "messages_stored": 3,
+    "persons_stored": 3,
+    "sessions_stored": 1
+  },
+  "success": true
+}

@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/services/graph_orchestration_service.py
+# hypothesis_version: 6.138.14
+
+[0.0, 'all', 'avgConnections', 'dataSource', 'data_source', 'duration_ms', 'fallback', 'get_all_data', 'get_statistics', 'limit', 'links', 'messageNodes', 'metadata', 'minMessageCount', 'nodeType', 'node_counts', 'nodes', 'not_implemented', 'performance', 'person', 'personNodes', 'persons', 'query', 'query_parameters', 'relationships', 'results', 'search_time_ms', 'search_type', 'timestamp', 'topic', 'topicNodes', 'topics', 'totalLinks', 'totalNodes', 'total_found']

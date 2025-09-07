@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/application/services/dependency_injection.py
+# hypothesis_version: 6.138.14
+
+['data_adapter', 'file_service', 'neo4j_service']

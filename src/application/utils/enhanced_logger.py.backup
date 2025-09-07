@@ -1,0 +1,361 @@
+"""
+Enhanced logging utility for Knowledge Network Navigator.
+
+Provides structured JSON logging with performance metrics, data quality tracking,
+and source tracing to make the invisible visible in system operations.
+"""
+import json
+import logging
+import time
+import traceback
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from typing import Dict, Any, Optional, List, Union
+from dataclasses import dataclass, asdict
+from functools import wraps
+import psutil
+import os
+
+
+@dataclass
+class PerformanceMetrics:
+    """Performance metrics for logging operations."""
+    duration_ms: float
+    memory_usage_mb: float
+    cpu_percent: Optional[float] = None
+    timestamp: str = None
+    
+    def __post_init__(self):
+        if self.timestamp is None:
+            self.timestamp = datetime.now(timezone.utc).isoformat()
+
+
+@dataclass
+class DataQualityMetrics:
+    """Data quality metrics for tracking parsing and processing success."""
+    total_items: int
+    valid_items: int
+    invalid_items: int
+    success_rate: float
+    error_types: Dict[str, int]
+    sample_errors: List[str]
+    
+    def __post_init__(self):
+        if self.total_items > 0:
+            self.success_rate = self.valid_items / self.total_items
+        else:
+            self.success_rate = 0.0
+
+
+@dataclass
+class DataSource:
+    """Tracks data source for transparency."""
+    type: str  # 'real', 'mock', 'test', 'computed', 'fallback'
+    location: Optional[str] = None
+    confidence: float = 1.0
+    fallback_reason: Optional[str] = None
+
+
+class EnhancedLogger:
+    """
+    Enhanced logger with structured JSON output and comprehensive metrics.
+    
+    Features:
+    - JSON formatted structured logging
+    - Performance metrics (timing, memory, CPU)
+    - Data quality metrics (success rates, error tracking)
+    - Data source tracking (real vs mock vs computed)
+    - MCP integration status tracking
+    """
+    
+    def __init__(self, name: str, level: int = logging.INFO):
+        """Initialize enhanced logger with JSON formatting."""
+        self.logger = logging.getLogger(name)
+        self.logger.setLevel(level)
+        
+        # Remove existing handlers to avoid duplicates
+        self.logger.handlers.clear()
+        
+        # Create JSON formatter handler
+        handler = logging.StreamHandler()
+        handler.setFormatter(JsonFormatter())
+        self.logger.addHandler(handler)
+        
+        # Process info for performance metrics
+        self.process = psutil.Process()
+    
+    def log_operation_start(
+        self, 
+        operation: str, 
+        parameters: Dict[str, Any] = None,
+        data_source: Optional[DataSource] = None
+    ) -> Dict[str, Any]:
+        """Log operation start with parameters and data source."""
+        context = {
+            'operation': operation,
+            'phase': 'start',
+            'parameters': parameters or {},
+            'data_source': asdict(data_source) if data_source else None,
+            'start_time': time.time(),
+            'memory_before_mb': self._get_memory_usage()
+        }
+        
+        self.logger.info("Operation started", extra={'structured': context})
+        return context
+    
+    def log_operation_success(
+        self,
+        context: Dict[str, Any],
+        result_summary: Dict[str, Any] = None,
+        performance_metrics: Optional[PerformanceMetrics] = None,
+        data_quality: Optional[DataQualityMetrics] = None
+    ) -> None:
+        """Log successful operation completion with metrics."""
+        end_time = time.time()
+        duration_ms = (end_time - context['start_time']) * 1000
+        
+        if performance_metrics is None:
+            performance_metrics = PerformanceMetrics(
+                duration_ms=duration_ms,
+                memory_usage_mb=self._get_memory_usage(),
+                cpu_percent=self._get_cpu_percent()
+            )
+        
+        log_data = {
+            'operation': context['operation'],
+            'phase': 'success',
+            'result_summary': result_summary or {},
+            'performance': asdict(performance_metrics),
+            'data_quality': asdict(data_quality) if data_quality else None,
+            'data_source': context.get('data_source')
+        }
+        
+        self.logger.info("Operation completed successfully", extra={'structured': log_data})
+    
+    def log_operation_failure(
+        self,
+        context: Dict[str, Any],
+        error: Exception,
+        error_context: Dict[str, Any] = None
+    ) -> None:
+        """Log operation failure with detailed error information."""
+        end_time = time.time()
+        duration_ms = (end_time - context['start_time']) * 1000
+        
+        log_data = {
+            'operation': context['operation'],
+            'phase': 'failure',
+            'error': {
+                'type': type(error).__name__,
+                'message': str(error),
+                'traceback': traceback.format_exc()
+            },
+            'error_context': error_context or {},
+            'performance': {
+                'duration_ms': duration_ms,
+                'memory_usage_mb': self._get_memory_usage()
+            },
+            'data_source': context.get('data_source')
+        }
+        
+        self.logger.error("Operation failed", extra={'structured': log_data})
+    
+    def log_mcp_integration(
+        self,
+        tool_name: str,
+        status: str,  # 'attempting', 'success', 'fallback', 'failed'
+        result_info: Dict[str, Any] = None,
+        fallback_reason: Optional[str] = None
+    ) -> None:
+        """Log MCP tool integration status with detailed information."""
+        log_data = {
+            'component': 'mcp_integration',
+            'tool_name': tool_name,
+            'status': status,
+            'result_info': result_info or {},
+            'fallback_reason': fallback_reason,
+            'data_source': DataSource(
+                type='real' if status == 'success' else 'fallback',
+                location=f'mcp__{tool_name.replace("-", "_")}',
+                fallback_reason=fallback_reason
+            ).__dict__
+        }
+        
+        if status == 'failed':
+            self.logger.error("MCP integration failed", extra={'structured': log_data})
+        elif status == 'fallback':
+            self.logger.warning("MCP fallback activated", extra={'structured': log_data})
+        else:
+            self.logger.info("MCP integration status", extra={'structured': log_data})
+    
+    def log_data_processing(
+        self,
+        stage: str,
+        input_data: Dict[str, Any],
+        output_data: Dict[str, Any],
+        quality_metrics: DataQualityMetrics
+    ) -> None:
+        """Log data processing stage with input/output samples and quality metrics."""
+        log_data = {
+            'component': 'data_processing',
+            'stage': stage,
+            'input_summary': self._summarize_data(input_data),
+            'output_summary': self._summarize_data(output_data),
+            'data_quality': asdict(quality_metrics),
+            'processing_timestamp': datetime.now(timezone.utc).isoformat()
+        }
+        
+        self.logger.info("Data processing stage completed", extra={'structured': log_data})
+    
+    def log_vector_operation(
+        self,
+        operation: str,
+        collection: str,
+        vector_count: int,
+        vector_dimensions: Optional[int] = None,
+        actual_payload: Dict[str, Any] = None,
+        api_response: Dict[str, Any] = None
+    ) -> None:
+        """Log vector storage operations with exact payload details."""
+        log_data = {
+            'component': 'vector_storage',
+            'operation': operation,
+            'collection': collection,
+            'vector_count': vector_count,
+            'vector_dimensions': vector_dimensions,
+            'payload_sample': self._sanitize_payload(actual_payload),
+            'api_response': api_response,
+            'timestamp': datetime.now(timezone.utc).isoformat()
+        }
+        
+        self.logger.info("Vector operation executed", extra={'structured': log_data})
+    
+    def log_web_response(
+        self,
+        endpoint: str,
+        response_data: Dict[str, Any],
+        data_source: DataSource,
+        performance_ms: float
+    ) -> None:
+        """Log web endpoint responses with data source transparency."""
+        log_data = {
+            'component': 'web_endpoint',
+            'endpoint': endpoint,
+            'response_summary': self._summarize_data(response_data),
+            'data_source': asdict(data_source),
+            'performance_ms': performance_ms,
+            'timestamp': datetime.now(timezone.utc).isoformat()
+        }
+        
+        self.logger.info("Web endpoint response", extra={'structured': log_data})
+    
+    @contextmanager
+    def operation_context(self, operation: str, **kwargs):
+        """Context manager for automatic operation logging."""
+        context = self.log_operation_start(operation, kwargs.get('parameters'))
+        try:
+            yield context
+            self.log_operation_success(
+                context, 
+                kwargs.get('result_summary'),
+                kwargs.get('performance_metrics'),
+                kwargs.get('data_quality')
+            )
+        except Exception as e:
+            self.log_operation_failure(context, e, kwargs.get('error_context'))
+            raise
+    
+    def _get_memory_usage(self) -> float:
+        """Get current memory usage in MB."""
+        try:
+            return self.process.memory_info().rss / 1024 / 1024
+        except:
+            return 0.0
+    
+    def _get_cpu_percent(self) -> Optional[float]:
+        """Get current CPU usage percentage."""
+        try:
+            return self.process.cpu_percent()
+        except:
+            return None
+    
+    def _summarize_data(self, data: Any) -> Dict[str, Any]:
+        """Create a summary of data for logging without exposing sensitive info."""
+        if isinstance(data, dict):
+            return {
+                'type': 'dict',
+                'keys': list(data.keys()),
+                'size': len(data),
+                'sample_values': {k: type(v).__name__ for k, v in list(data.items())[:3]}
+            }
+        elif isinstance(data, list):
+            return {
+                'type': 'list',
+                'length': len(data),
+                'item_types': [type(item).__name__ for item in data[:3]] if data else []
+            }
+        else:
+            return {
+                'type': type(data).__name__,
+                'value': str(data)[:100] if data else None
+            }
+    
+    def _sanitize_payload(self, payload: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """Sanitize payload for logging, removing sensitive data."""
+        if not payload:
+            return None
+        
+        sanitized = {}
+        for key, value in payload.items():
+            if isinstance(value, list) and value:
+                sanitized[key] = f"list[{len(value)}] - sample: {type(value[0]).__name__}"
+            elif isinstance(value, dict):
+                sanitized[key] = f"dict[{len(value)}]"
+            else:
+                sanitized[key] = type(value).__name__
+        
+        return sanitized
+
+
+class JsonFormatter(logging.Formatter):
+    """Custom JSON formatter for structured logging."""
+    
+    def format(self, record: logging.LogRecord) -> str:
+        """Format log record as JSON."""
+        log_data = {
+            'timestamp': datetime.fromtimestamp(record.created, timezone.utc).isoformat(),
+            'level': record.levelname,
+            'logger': record.name,
+            'message': record.getMessage(),
+            'module': record.module,
+            'function': record.funcName,
+            'line': record.lineno
+        }
+        
+        # Add structured data if present
+        if hasattr(record, 'structured') and record.structured:
+            log_data.update(record.structured)
+        
+        # Add exception info if present
+        if record.exc_info:
+            log_data['exception'] = self.formatException(record.exc_info)
+        
+        return json.dumps(log_data, ensure_ascii=False)
+
+
+def get_enhanced_logger(name: str) -> EnhancedLogger:
+    """Factory function to get enhanced logger instance."""
+    return EnhancedLogger(name)
+
+
+def log_performance(operation_name: str):
+    """Decorator to automatically log performance metrics for functions."""
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            logger = get_enhanced_logger(f"{func.__module__}.{func.__name__}")
+            with logger.operation_context(operation_name) as context:
+                result = func(*args, **kwargs)
+                return result
+        return wrapper
+    return decorator

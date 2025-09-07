@@ -1,0 +1,49 @@
+============================================================
+PERFORMANCE REGRESSION REPORT
+============================================================
+Timestamp: 2025-09-07 19:12:45
+
+Total Tests: 5
+Tests with Regression: 0
+Pass Rate: 100.0%
+
+DETAILED RESULTS:
+----------------------------------------
+
+Test: embedding_single
+  Status: PASS
+  mean_time: 0.0000
+  median_time: 0.0000
+  p95_time: 0.0000
+  memory_mb: 0.0156
+  cpu_percent: 0.0000
+
+Test: vector_search
+  Status: PASS
+  mean_time: 0.0110
+  median_time: 0.0112
+  p95_time: 0.0112
+  memory_mb: 0.0156
+
+Test: database_query
+  Status: PASS
+  mean_time: 0.0241
+  max_time: 0.0251
+  queries_per_second: 41.4304
+  memory_mb: 0.0000
+
+Test: memory_usage
+  Status: PASS
+  peak_memory_mb: 875.5000
+  avg_memory_mb: 782.6844
+  memory_variance: 69.1089
+  gc_collections: 14
+
+Test: concurrent_ops
+  Status: PASS
+  total_time: 0.0132
+  thread_efficiency: 7.6006
+  cpu_percent: 57.7231
+  context_switches: 0
+
+============================================================

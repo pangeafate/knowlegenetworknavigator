@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Network Navigator - 3D Galaxy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/graph.css') }}">
+    <style>
+        /* Critical CSS for 3D graph - inline for performance */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a0a;
+            color: white;
+        }
+
+        #graph-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        #graph-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        #controls-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            pointer-events: auto;
+            min-width: 250px;
+        }
+
+        #search-bar {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        #search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #info-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            pointer-events: auto;
+            min-width: 200px;
+        }
+
+        .panel-title {
+            font-weight: 600;
+            color: #64b5f6;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .metric-value {
+            color: #81c784;
+            font-weight: 500;
+        }
+
+        #loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #64b5f6;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        #error-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(244, 67, 54, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            display: none;
+            z-index: 300;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="graph-container">
+        <!-- Dedicated 3D Graph Canvas Container -->
+        <div id="graph-canvas"></div>
+        
+        <!-- Loading overlay -->
+        <div id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Initializing Knowledge Galaxy...</div>
+        </div>
+
+        <!-- Error message overlay -->
+        <div id="error-message"></div>
+
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <!-- Controls Panel -->
+            <div id="controls-panel">
+                <div class="panel-title">🌌 Navigation</div>
+                <input type="text" id="search-bar" placeholder="Search people, topics..." />
+                
+                <div style="margin-top: 15px;">
+                    <div class="panel-title">🎛️ View Controls</div>
+                    <div style="margin: 10px 0;">
+                        <label style="font-size: 12px; color: rgba(255,255,255,0.7);">Focus Depth</label>
+                        <input type="range" id="focus-slider" min="0" max="100" value="50" 
+                               style="width: 100%; margin-top: 5px;" />
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Info Panel -->
+            <div id="info-panel">
+                <div class="panel-title">📊 Statistics</div>
+                <div class="metric">
+                    <span>Nodes:</span>
+                    <span class="metric-value" id="node-count">0</span>
+                </div>
+                <div class="metric">
+                    <span>Connections:</span>
+                    <span class="metric-value" id="link-count">0</span>
+                </div>
+                <div class="metric">
+                    <span>FPS:</span>
+                    <span class="metric-value" id="fps-display">--</span>
+                </div>
+                <div style="margin-top: 15px;">
+                    <div class="panel-title">💡 Selected</div>
+                    <div id="selection-info" style="font-size: 12px; color: rgba(255,255,255,0.7);">
+                        Click on a node to explore
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://unpkg.com/three@0.160.1/build/three.min.js"></script>
+    <script src="https://unpkg.com/3d-force-graph@1.79.0/dist/3d-force-graph.min.js"></script>
+    
+    <script type="module">
+        console.log('Starting module imports...');
+        
+        async function initializeApp() {
+            try {
+                const { GraphManager } = await import('{{ url_for("static", filename="js/graph-manager.js") }}');
+                const { DataController } = await import('{{ url_for("static", filename="js/data-controller.js") }}');
+                console.log('Modules imported successfully');
+                
+                // Initialize the 3D knowledge galaxy
+                class KnowledgeGalaxyApp {
+            constructor() {
+                this.graphManager = new GraphManager('#graph-canvas');
+                this.dataController = new DataController();
+                this.isInitialized = false;
+                
+                // Ensure UI panels are visible from start for testing
+                this.ensureUIVisibility();
+            }
+            
+            ensureUIVisibility() {
+                // Make sure UI panels are visible and accessible for testing
+                setTimeout(() => {
+                    const controlsPanel = document.getElementById('controls-panel');
+                    const infoPanel = document.getElementById('info-panel');
+                    
+                    if (controlsPanel) {
+                        controlsPanel.style.display = 'block';
+                        controlsPanel.style.visibility = 'visible';
+                        console.log('Controls panel made visible');
+                    }
+                    
+                    if (infoPanel) {
+                        infoPanel.style.display = 'block';
+                        infoPanel.style.visibility = 'visible';
+                        console.log('Info panel made visible');
+                    }
+                }, 100);
+            }
+
+            async init() {
+                try {
+                    console.log('Starting Knowledge Galaxy initialization...');
+                    
+                    // Expose globals immediately for testing framework
+                    this.exposeGlobalsForTesting();
+                    
+                    // Start performance monitoring early for testing
+                    this.startPerformanceMonitoring();
+                    
+                    this.showLoading('Checking WebGL support...');
+                    
+                    // Initialize graph manager
+                    await this.graphManager.initialize();
+                    console.log('GraphManager initialized successfully');
+                    
+                    // Update globals after GraphManager initialization
+                    this.exposeGlobalsForTesting();
+                    
+                    this.showLoading('Loading graph data...');
+                    
+                    // Load initial data from backend
+                    const graphData = await this.dataController.fetchGraphData();
+                    await this.graphManager.loadGraphData(graphData);
+                    console.log('Graph data loaded successfully');
+                    
+                    // Update UI statistics
+                    this.updateStats();
+                    
+                    // Setup interactions
+                    this.setupInteractions();
+                    
+                    // Final globals update with complete data
+                    this.exposeGlobalsForTesting();
+                    
+                    this.hideLoading();
+                    this.isInitialized = true;
+                    
+                    console.log('Knowledge Galaxy initialization complete!');
+                    
+                    // Dispatch custom event for tests to listen to
+                    window.dispatchEvent(new CustomEvent('graph3dInitialized', {
+                        detail: {
+                            nodeCount: this.graphManager.getNodeCount(),
+                            linkCount: this.graphManager.getLinkCount(),
+                            sceneReady: true
+                        }
+                    }));
+                    
+                } catch (error) {
+                    this.showError(`Initialization failed: ${error.message}`);
+                    console.error('Galaxy initialization error:', error);
+                    
+                    // Always expose globals for debugging, even on error
+                    this.exposeGlobalsForTesting();
+                }
+            }
+
+            updateStats() {
+                console.log('Updating stats...');
+                
+                // Safe element update helper
+                const safeUpdateElement = (elementId, value) => {
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.textContent = value.toString();
+                        console.log(`Updated ${elementId} to ${value}`);
+                        return true;
+                    } else {
+                        console.warn(`Element ${elementId} not found during stats update`);
+                        return false;
+                    }
+                };
+                
+                try {
+                    const nodeCount = this.graphManager ? this.graphManager.getNodeCount() : 0;
+                    const linkCount = this.graphManager ? this.graphManager.getLinkCount() : 0;
+                    
+                    safeUpdateElement('node-count', nodeCount);
+                    safeUpdateElement('link-count', linkCount);
+                    
+                    console.log(`Stats updated: ${nodeCount} nodes, ${linkCount} links`);
+                } catch (error) {
+                    console.error('Error updating stats:', error);
+                }
+            }
+
+            setupInteractions() {
+                // Search functionality
+                const searchBar = document.getElementById('search-bar');
+                if (searchBar) {
+                    searchBar.addEventListener('input', (e) => {
+                        this.handleSearch(e.target.value);
+                    });
+                }
+
+                // Focus slider
+                const focusSlider = document.getElementById('focus-slider');
+                if (focusSlider) {
+                    focusSlider.addEventListener('input', (e) => {
+                        this.handleFocusChange(e.target.value);
+                    });
+                }
+
+            }
+
+            startPerformanceMonitoring() {
+                console.log('Starting performance monitoring...');
+                
+                // Safer DOM element access with retry logic
+                const safeUpdateElement = (elementId, value) => {
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.textContent = value.toString();
+                        return true;
+                    } else {
+                        console.warn(`Element ${elementId} not found during performance monitoring`);
+                        return false;
+                    }
+                };
+                
+                // Initialize FPS display with retry
+                const initializeFPS = () => {
+                    if (safeUpdateElement('fps-display', '0')) {
+                        console.log('FPS display initialized');
+                    }
+                };
+                
+                // Try immediately, then retry after a short delay if needed
+                initializeFPS();
+                setTimeout(initializeFPS, 500);
+                
+                setInterval(() => {
+                    try {
+                        if (this.graphManager) {
+                            const fps = Math.round(this.graphManager.getCurrentFPS()) || 0;
+                            safeUpdateElement('fps-display', fps);
+                            // Update global for E2E testing
+                            window.currentFPS = fps;
+                        }
+                    } catch (error) {
+                        console.error('Error in performance monitoring:', error);
+                    }
+                }, 200); // Slightly less frequent to reduce overhead
+            }
+
+            handleSearch(query) {
+                if (query.length > 2) {
+                    // TODO: Implement search functionality
+                    console.log('Searching for:', query);
+                }
+            }
+
+            handleFocusChange(value) {
+                // TODO: Implement focus depth functionality
+                console.log('Focus depth changed to:', value);
+            }
+
+
+            showLoading(message) {
+                const overlay = document.getElementById('loading-overlay');
+                const text = document.querySelector('.loading-text');
+                text.textContent = message;
+                overlay.style.display = 'flex';
+            }
+
+            hideLoading() {
+                const overlay = document.getElementById('loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                    console.log('Loading overlay hidden');
+                } else {
+                    console.error('Loading overlay element not found');
+                }
+            }
+
+            showError(message) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+                this.hideLoading();
+            }
+
+            exposeGlobalsForTesting() {
+                console.log('Exposing globals for testing...');
+                
+                // Safely access graphManager properties
+                const getSceneObject = (prop) => {
+                    try {
+                        return this.graphManager?.[prop] || null;
+                    } catch (error) {
+                        console.warn(`Error accessing ${prop}:`, error.message);
+                        return null;
+                    }
+                };
+                
+                // Create the graph3d object that tests expect
+                window.graph3d = {
+                    scene: getSceneObject('scene'),
+                    renderer: getSceneObject('renderer'),
+                    camera: getSceneObject('camera'),
+                    controls: getSceneObject('controls'),
+                    graphData: () => {
+                        try {
+                            return this.graphManager?.currentData || { nodes: [], links: [] };
+                        } catch (error) {
+                            console.warn('Error accessing graph data:', error.message);
+                            return { nodes: [], links: [] };
+                        }
+                    },
+                    isInitialized: () => this.isInitialized,
+                    manager: this.graphManager
+                };
+                
+                // Expose additional globals for testing
+                window.app = this;
+                window.graphManager = this.graphManager;
+                window.THREE = window.THREE || {};
+                
+                // More robust logging
+                const sceneAvailable = !!window.graph3d.scene;
+                const rendererAvailable = !!window.graph3d.renderer;
+                const cameraAvailable = !!window.graph3d.camera;
+                const nodeCount = this.graphManager ? this.graphManager.getNodeCount() : 0;
+                const linkCount = this.graphManager ? this.graphManager.getLinkCount() : 0;
+                
+                console.log('Globals exposed:', {
+                    graph3d: !!window.graph3d,
+                    scene: sceneAvailable,
+                    renderer: rendererAvailable,
+                    camera: cameraAvailable,
+                    nodeCount,
+                    linkCount,
+                    initialized: this.isInitialized
+                });
+                
+                // Dispatch events for different readiness states
+                if (sceneAvailable && rendererAvailable && cameraAvailable) {
+                    window.dispatchEvent(new CustomEvent('graph3d-scene-ready'));
+                    console.log('Graph3D scene is fully ready');
+                } else {
+                    window.dispatchEvent(new CustomEvent('graph3d-partial-ready'));
+                    console.log('Graph3D partially ready');
+                }
+            }
+        }
+
+                // Now actually create and initialize the app
+                console.log('Creating KnowledgeGalaxyApp instance...');
+                const app = new KnowledgeGalaxyApp();
+                
+                // Initialize the app
+                await app.init();
+                
+                console.log('KnowledgeGalaxyApp initialized successfully!');
+                
+            } catch (error) {
+                console.error('App initialization failed:', error);
+                throw error; // Re-throw so the outer catch can handle it
+            }
+        }
+        
+        // Initialize when DOM is loaded - OUTSIDE the try-catch
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('DOM loaded, starting app initialization...');
+            
+            try {
+                await initializeApp();
+            } catch (error) {
+                console.error('Failed to initialize app:', error);
+                
+                // Show error to user
+                const errorDiv = document.getElementById('error-message');
+                if (errorDiv) {
+                    errorDiv.textContent = `Initialization failed: ${error.message}`;
+                    errorDiv.style.display = 'block';
+                }
+                
+                // Hide loading overlay
+                const loadingOverlay = document.getElementById('loading-overlay');
+                if (loadingOverlay) {
+                    loadingOverlay.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

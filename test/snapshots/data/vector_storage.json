@@ -1,0 +1,14 @@
+{
+  "collection_info": {
+    "dimension": 384,
+    "distance_metric": "cosine",
+    "indexed": true,
+    "name": "message_embeddings"
+  },
+  "storage_summary": {
+    "failed_inserts": 0,
+    "successful_inserts": 6,
+    "total_vectors": 6
+  },
+  "success": true
+}

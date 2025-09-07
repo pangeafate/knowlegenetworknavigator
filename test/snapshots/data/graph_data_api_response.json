@@ -1,0 +1,59 @@
+{
+  "data": {
+    "edges": [
+      {
+        "id": "authored_001",
+        "properties": {
+          "relationship_strength": 1.0
+        },
+        "source": "person_001",
+        "target": "message_001",
+        "type": "AUTHORED"
+      }
+    ],
+    "metadata": {
+      "connected_components": 1,
+      "graph_density": 0.5,
+      "total_edges": 1,
+      "total_nodes": 2
+    },
+    "nodes": [
+      {
+        "id": "message_001",
+        "position": {
+          "x": 12.1,
+          "y": 18.9,
+          "z": 16.2
+        },
+        "properties": {
+          "author": "person_001",
+          "content": "Hello everyone!"
+        },
+        "type": "message"
+      },
+      {
+        "id": "person_001",
+        "position": {
+          "x": 10.5,
+          "y": 20.3,
+          "z": 15.7
+        },
+        "properties": {
+          "expertise_areas": [
+            "python",
+            "ai",
+            "data-science"
+          ],
+          "message_count": 15,
+          "name": "Alice"
+        },
+        "type": "person"
+      }
+    ]
+  },
+  "query_info": {
+    "cache_hit": false,
+    "neo4j_queries": 3
+  },
+  "status": "success"
+}

@@ -1,0 +1,97 @@
+{
+  "query_analytics": {
+    "performance_metrics": {},
+    "query_classification": {
+      "difficulty": "medium",
+      "intent": "informational",
+      "specificity_score": 0.75,
+      "technical_level": "intermediate"
+    },
+    "query_metadata": {
+      "result_count": 47,
+      "user_clicked_results": [
+        "msg_001",
+        "msg_005"
+      ]
+    },
+    "query_text": "python machine learning"
+  },
+  "result_interaction": {
+    "interaction_summary": {
+      "bounce_rate": 0.0,
+      "click_through_rate": 0.67,
+      "result_satisfaction_score": 0.85
+    },
+    "results_viewed": [
+      {
+        "clicked": false,
+        "rank": 3,
+        "result_id": "msg_012",
+        "scroll_depth": 0.3,
+        "viewed": true
+      },
+      {
+        "clicked": true,
+        "rank": 1,
+        "result_id": "msg_001",
+        "scroll_depth": 0.8,
+        "viewed": true
+      },
+      {
+        "clicked": true,
+        "rank": 2,
+        "result_id": "msg_005",
+        "scroll_depth": 0.6,
+        "viewed": true
+      }
+    ]
+  },
+  "search_refinement": {
+    "refinement_actions": [
+      {
+        "action": "add_filter",
+        "filter_type": "author",
+        "filter_value": "alice",
+        "result_count_change": {
+          "after": 18,
+          "before": 47
+        }
+      },
+      {
+        "action": "change_sort",
+        "result_count_change": {
+          "after": 18,
+          "before": 18
+        },
+        "sort_from": "relevance",
+        "sort_to": "date"
+      }
+    ],
+    "refinement_effectiveness": {
+      "filters_improved_results": true,
+      "sort_change_helpful": true,
+      "user_satisfaction_increase": 0.15
+    }
+  },
+  "search_session_context": {
+    "knowledge_level_progression": {
+      "estimated_current_level": "intermediate",
+      "estimated_start_level": "beginner",
+      "learning_velocity": 0.65
+    },
+    "previous_searches_in_session": [
+      {
+        "query": "machine learning basics"
+      },
+      {
+        "query": "python tutorials"
+      }
+    ],
+    "search_journey": "exploratory_learning",
+    "session_goals": [
+      "learning",
+      "research",
+      "implementation"
+    ]
+  }
+}

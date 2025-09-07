@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/infrastructure/databases/neo4j/neo4j_client.py
+# hypothesis_version: 6.138.14
+
+[100, 200, 1000, '...', 'RETURN 1 as result', 'attempting', 'bolt', 'bolt+s', 'connection_uri', 'data_source', 'data_type', 'error', 'error_type', 'failed', 'fallback', 'fallback_empty', 'get_neo4j_schema', 'mcp_real', 'neo4j', 'neo4j+s', 'neo4j_read_query', 'neo4j_write_query', 'nodes', 'params', 'params_keys', 'query_length', 'query_preview', 'query_type', 'read', 'records_affected', 'records_returned', 'relationships', 'response_time_ms', 'result', 'sample_record_keys', 'schema_elements', 'success', 'write']

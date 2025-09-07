@@ -1,0 +1,113 @@
+[run]
+# Source directories to measure
+source = src
+
+# Files to omit from coverage
+omit =
+    # Test files
+    test/*
+    tests/*
+    */test*
+    
+    # Configuration files
+    */conftest.py
+    
+    # Virtual environment
+    venv/*
+    .venv/*
+    env/*
+    .env/*
+    
+    # Init files (typically just imports)
+    */__init__.py
+    
+    # Demo and script files
+    demo_*.py
+    *_demo.py
+    cli_demo.py
+    
+    # Temporary files
+    temp_*.py
+    
+# Include patterns (override omit for specific files)
+include = src/*
+
+# Enable branch coverage
+branch = true
+
+# Plugins
+# plugins = coverage_conditional_plugin  # Not available
+
+# Concurrency support for async/multiprocessing tests
+concurrency = 
+    thread
+    multiprocessing
+
+[report]
+# Reporting options
+show_missing = true
+skip_covered = false
+sort = Cover
+precision = 1
+
+# Lines to exclude from coverage reporting
+exclude_lines =
+    # Standard exclusions
+    pragma: no cover
+    
+    # Don't complain about missing debug-only code
+    def __repr__
+    if self\.debug
+    
+    # Don't complain if tests don't hit defensive assertion code
+    raise AssertionError
+    raise NotImplementedError
+    
+    # Don't complain if non-runnable code isn't run
+    if 0:
+    if False:
+    if __name__ == .__main__.:
+    
+    # Don't complain about abstract methods
+    @(abc\.)?abstractmethod
+    
+    # Don't complain about type checking code
+    if TYPE_CHECKING:
+    
+    # Don't complain about platform-specific code
+    if sys.platform
+    
+    # Don't complain about environment-specific code
+    if os.environ
+    
+# Ignore errors for these files
+ignore_errors = true
+
+# Minimum coverage percentage for failure
+fail_under = 85
+
+[html]
+# HTML report configuration
+directory = htmlcov
+title = Knowledge Network Navigator Coverage Report
+show_contexts = true
+skip_covered = false
+skip_empty = false
+
+[xml]
+# XML report configuration (for CI/CD)
+output = coverage.xml
+
+[json]
+# JSON report configuration
+output = coverage.json
+pretty_print = true
+show_contexts = true
+
+[paths]
+# Path mapping for different environments
+source =
+    src/
+    /home/*/src/
+    /Users/*/src/
+    C:\*\src\

@@ -1,0 +1,961 @@
+{
+  "nodes": [
+    {
+      "id": "sergey_podolskiy",
+      "name": "Сергей Подольский",
+      "group": "person",
+      "val": 9.3,
+      "description": "Сергей Подольский (93 messages)"
+    },
+    {
+      "id": "сергей_подольский",
+      "name": "Сергей Подольский",
+      "group": "person",
+      "val": 9.3,
+      "description": "Сергей Подольский (93 messages)"
+    },
+    {
+      "id": "pavel_orlov",
+      "name": "Pavel [on fire] Orlov",
+      "group": "person",
+      "val": 3.5,
+      "description": "Pavel [on fire] Orlov (35 messages)"
+    },
+    {
+      "id": "андрей_шилов",
+      "name": "Андрей Шилов",
+      "group": "person",
+      "val": 2.7,
+      "description": "Андрей Шилов (27 messages)"
+    },
+    {
+      "id": "ilya",
+      "name": "Ilya",
+      "group": "person",
+      "val": 2.6,
+      "description": "Ilya (26 messages)"
+    },
+    {
+      "id": "deleted_account",
+      "name": "Deleted Account",
+      "group": "person",
+      "val": 2.6,
+      "description": "Deleted Account (26 messages)"
+    },
+    {
+      "id": "artur_yumaev",
+      "name": "Artur Yumaev",
+      "group": "person",
+      "val": 2.5,
+      "description": "Artur Yumaev (25 messages)"
+    },
+    {
+      "id": "sergey_chicherin",
+      "name": "Sergey Chicherin",
+      "group": "person",
+      "val": 2.4,
+      "description": "Sergey Chicherin (24 messages)"
+    },
+    {
+      "id": "yulia_my",
+      "name": "Yulia MY",
+      "group": "person",
+      "val": 2.1,
+      "description": "Yulia MY (21 messages)"
+    },
+    {
+      "id": "pavel_shkludov",
+      "name": "Pavel Shkludov",
+      "group": "person",
+      "val": 2.0,
+      "description": "Pavel Shkludov (20 messages)"
+    },
+    {
+      "id": "askar_bagaviev",
+      "name": "Askar Bagaviev",
+      "group": "person",
+      "val": 2.0,
+      "description": "Askar Bagaviev (20 messages)"
+    },
+    {
+      "id": "alexander_bashmakov",
+      "name": "Alexander Bashmakov",
+      "group": "person",
+      "val": 2.0,
+      "description": "Alexander Bashmakov (20 messages)"
+    },
+    {
+      "id": "roman_junemann",
+      "name": "Roman Junemann",
+      "group": "person",
+      "val": 1.9,
+      "description": "Roman Junemann (19 messages)"
+    },
+    {
+      "id": "andrew_tadewald",
+      "name": "Andrew Tadewald",
+      "group": "person",
+      "val": 1.8,
+      "description": "Andrew Tadewald (18 messages)"
+    },
+    {
+      "id": "anton_konovalov",
+      "name": "Anton Konovalov",
+      "group": "person",
+      "val": 1.6,
+      "description": "Anton Konovalov (16 messages)"
+    },
+    {
+      "id": "alexey_pisartsov",
+      "name": "Alexey Pisartsov",
+      "group": "person",
+      "val": 1.5,
+      "description": "Alexey Pisartsov (15 messages)"
+    },
+    {
+      "id": "pavel",
+      "name": "Pavel",
+      "group": "person",
+      "val": 1.4,
+      "description": "Pavel (14 messages)"
+    },
+    {
+      "id": "matvey",
+      "name": "Matvey",
+      "group": "person",
+      "val": 1.4,
+      "description": "Matvey (14 messages)"
+    },
+    {
+      "id": "pavel_t",
+      "name": "Pavel T",
+      "group": "person",
+      "val": 1.3,
+      "description": "Pavel T (13 messages)"
+    },
+    {
+      "id": "alexander_s",
+      "name": "Alexander S",
+      "group": "person",
+      "val": 1.3,
+      "description": "Alexander S (13 messages)"
+    },
+    {
+      "id": "daniel_kozlov",
+      "name": "Daniel Kozlov",
+      "group": "person",
+      "val": 1.3,
+      "description": "Daniel Kozlov (13 messages)"
+    },
+    {
+      "id": "ilya_s",
+      "name": "Ilya S",
+      "group": "person",
+      "val": 1.2,
+      "description": "Ilya S (12 messages)"
+    },
+    {
+      "id": "andrei_doroshenko",
+      "name": "Andrei Doroshenko",
+      "group": "person",
+      "val": 1.1,
+      "description": "Andrei Doroshenko (11 messages)"
+    },
+    {
+      "id": "dmitry_shchepochkin",
+      "name": "Dmitry Shchepochkin",
+      "group": "person",
+      "val": 1.1,
+      "description": "Dmitry Shchepochkin (11 messages)"
+    },
+    {
+      "id": "dmitrii",
+      "name": "Dmitrii",
+      "group": "person",
+      "val": 1.0,
+      "description": "Dmitrii (10 messages)"
+    },
+    {
+      "id": "nikolay_m",
+      "name": "Nikolay M",
+      "group": "person",
+      "val": 1.0,
+      "description": "Nikolay M (10 messages)"
+    },
+    {
+      "id": "ilyas_taytsenov",
+      "name": "Ilyas Taytsenov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ilyas Taytsenov (9 messages)"
+    },
+    {
+      "id": "nikita_breig_property",
+      "name": "Nikita BREIG Property",
+      "group": "person",
+      "val": 1.0,
+      "description": "Nikita BREIG Property (9 messages)"
+    },
+    {
+      "id": "erveen_musaev",
+      "name": "Erveen Musaev",
+      "group": "person",
+      "val": 1.0,
+      "description": "Erveen Musaev (8 messages)"
+    },
+    {
+      "id": "anton",
+      "name": "Anton",
+      "group": "person",
+      "val": 1.0,
+      "description": "Anton (8 messages)"
+    },
+    {
+      "id": "alexander_lapshin",
+      "name": "Alexander Lapshin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexander Lapshin (8 messages)"
+    },
+    {
+      "id": "svetlana_gr",
+      "name": "Svetlana Gr",
+      "group": "person",
+      "val": 1.0,
+      "description": "Svetlana Gr (8 messages)"
+    },
+    {
+      "id": "alexey_igoshin",
+      "name": "Alexey Igoshin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexey Igoshin (8 messages)"
+    },
+    {
+      "id": "yury_tro",
+      "name": "Yury Tro",
+      "group": "person",
+      "val": 1.0,
+      "description": "Yury Tro (8 messages)"
+    },
+    {
+      "id": "max_bakhtin",
+      "name": "Max Bakhtin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Max Bakhtin (7 messages)"
+    },
+    {
+      "id": "k_m",
+      "name": "K M",
+      "group": "person",
+      "val": 1.0,
+      "description": "K M (7 messages)"
+    },
+    {
+      "id": "michael_fisher",
+      "name": "Michael Fisher",
+      "group": "person",
+      "val": 1.0,
+      "description": "Michael Fisher (7 messages)"
+    },
+    {
+      "id": "sveta_kolokolova",
+      "name": "Sveta Kolokolova",
+      "group": "person",
+      "val": 1.0,
+      "description": "Sveta Kolokolova (7 messages)"
+    },
+    {
+      "id": "misha",
+      "name": "Misha",
+      "group": "person",
+      "val": 1.0,
+      "description": "Misha (7 messages)"
+    },
+    {
+      "id": "ирина",
+      "name": "Ирина",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ирина (6 messages)"
+    },
+    {
+      "id": "борис_каптелов",
+      "name": "Борис Каптелов",
+      "group": "person",
+      "val": 1.0,
+      "description": "Борис Каптелов (6 messages)"
+    },
+    {
+      "id": "artyom_chinakov",
+      "name": "Artyom Chinakov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Artyom Chinakov (6 messages)"
+    },
+    {
+      "id": "eldar",
+      "name": "Eldar",
+      "group": "person",
+      "val": 1.0,
+      "description": "Eldar (6 messages)"
+    },
+    {
+      "id": "ilya_p",
+      "name": "Ilya P",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ilya P (6 messages)"
+    },
+    {
+      "id": "k_g",
+      "name": "K G",
+      "group": "person",
+      "val": 1.0,
+      "description": "K G (5 messages)"
+    },
+    {
+      "id": "andrey_les",
+      "name": "Andrey Les",
+      "group": "person",
+      "val": 1.0,
+      "description": "Andrey Les (5 messages)"
+    },
+    {
+      "id": "larisa",
+      "name": "Larisa",
+      "group": "person",
+      "val": 1.0,
+      "description": "Larisa (5 messages)"
+    },
+    {
+      "id": "evgeny_xata",
+      "name": "Evgeny Xata",
+      "group": "person",
+      "val": 1.0,
+      "description": "Evgeny Xata (5 messages)"
+    },
+    {
+      "id": "andrey",
+      "name": "Andrey",
+      "group": "person",
+      "val": 1.0,
+      "description": "Andrey (5 messages)"
+    },
+    {
+      "id": "roman",
+      "name": "Roman",
+      "group": "person",
+      "val": 1.0,
+      "description": "Roman (5 messages)"
+    },
+    {
+      "id": "mila",
+      "name": "Mila",
+      "group": "person",
+      "val": 1.0,
+      "description": "Mila (5 messages)"
+    },
+    {
+      "id": "irina_lazukova",
+      "name": "Irina Lazukova",
+      "group": "person",
+      "val": 1.0,
+      "description": "Irina Lazukova (4 messages)"
+    },
+    {
+      "id": "anastasia_yukhtmakher",
+      "name": "Anastasia Yukhtmakher",
+      "group": "person",
+      "val": 1.0,
+      "description": "Anastasia Yukhtmakher (4 messages)"
+    },
+    {
+      "id": "alex_l",
+      "name": "Alex L",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alex L (4 messages)"
+    },
+    {
+      "id": "marina_druz",
+      "name": "Marina Druz",
+      "group": "person",
+      "val": 1.0,
+      "description": "Marina Druz (4 messages)"
+    },
+    {
+      "id": "виктор_ермаков",
+      "name": "Виктор Ермаков",
+      "group": "person",
+      "val": 1.0,
+      "description": "Виктор Ермаков (4 messages)"
+    },
+    {
+      "id": "kh_f",
+      "name": "Kh F",
+      "group": "person",
+      "val": 1.0,
+      "description": "Kh F (3 messages)"
+    },
+    {
+      "id": "svetlana",
+      "name": "Svetlana",
+      "group": "person",
+      "val": 1.0,
+      "description": "Svetlana (3 messages)"
+    },
+    {
+      "id": "илья",
+      "name": "Илья",
+      "group": "person",
+      "val": 1.0,
+      "description": "Илья (3 messages)"
+    },
+    {
+      "id": "федор_воронин",
+      "name": "Федор Воронин",
+      "group": "person",
+      "val": 1.0,
+      "description": "Федор Воронин (3 messages)"
+    },
+    {
+      "id": "igor_matvienko",
+      "name": "Igor Matvienko",
+      "group": "person",
+      "val": 1.0,
+      "description": "Igor Matvienko (3 messages)"
+    },
+    {
+      "id": "yury_makarov",
+      "name": "Yury Makarov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Yury Makarov (3 messages)"
+    },
+    {
+      "id": "лариса",
+      "name": "Лариса",
+      "group": "person",
+      "val": 1.0,
+      "description": "Лариса (3 messages)"
+    },
+    {
+      "id": "andrei_kazarinov",
+      "name": "Andrei Kazarinov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Andrei Kazarinov (3 messages)"
+    },
+    {
+      "id": "татьяна_л",
+      "name": "Татьяна Л",
+      "group": "person",
+      "val": 1.0,
+      "description": "Татьяна Л (3 messages)"
+    },
+    {
+      "id": "mi_ku",
+      "name": "Mi Ku",
+      "group": "person",
+      "val": 1.0,
+      "description": "Mi Ku (3 messages)"
+    },
+    {
+      "id": "tatyana_l",
+      "name": "Татьяна Л",
+      "group": "person",
+      "val": 1.0,
+      "description": "Татьяна Л (3 messages)"
+    },
+    {
+      "id": "vladimir_smetanin",
+      "name": "Vladimir Smetanin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Vladimir Smetanin (2 messages)"
+    },
+    {
+      "id": "alexey_sidorov",
+      "name": "Alexey Sidorov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexey Sidorov (2 messages)"
+    },
+    {
+      "id": "konstantin",
+      "name": "Konstantin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Konstantin (2 messages)"
+    },
+    {
+      "id": "egor_g",
+      "name": "Egor G.",
+      "group": "person",
+      "val": 1.0,
+      "description": "Egor G. (2 messages)"
+    },
+    {
+      "id": "sergey_p",
+      "name": "Sergey P",
+      "group": "person",
+      "val": 1.0,
+      "description": "Sergey P (2 messages)"
+    },
+    {
+      "id": "konstantin_borisov",
+      "name": "Konstantin Borisov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Konstantin Borisov (2 messages)"
+    },
+    {
+      "id": "evgeniya_k",
+      "name": "Evgeniya K",
+      "group": "person",
+      "val": 1.0,
+      "description": "Evgeniya K (2 messages)"
+    },
+    {
+      "id": "ilya_t",
+      "name": "Ilya T",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ilya T (2 messages)"
+    },
+    {
+      "id": "mila_s",
+      "name": "Mila S",
+      "group": "person",
+      "val": 1.0,
+      "description": "Mila S (2 messages)"
+    },
+    {
+      "id": "artur_yumaev_via_vote",
+      "name": "Artur Yumaev via @vote",
+      "group": "person",
+      "val": 1.0,
+      "description": "Artur Yumaev via @vote (2 messages)"
+    },
+    {
+      "id": "валентина_золотухина",
+      "name": "Валентина Золотухина",
+      "group": "person",
+      "val": 1.0,
+      "description": "Валентина Золотухина (2 messages)"
+    },
+    {
+      "id": "alexey_zharkov_familytree",
+      "name": "Alexey Zharkov Familytree",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexey Zharkov Familytree (2 messages)"
+    },
+    {
+      "id": "olga_lebedeva",
+      "name": "Olga Lebedeva",
+      "group": "person",
+      "val": 1.0,
+      "description": "Olga Lebedeva (2 messages)"
+    },
+    {
+      "id": "алексей_артемьев",
+      "name": "Алексей Артемьев",
+      "group": "person",
+      "val": 1.0,
+      "description": "Алексей Артемьев (2 messages)"
+    },
+    {
+      "id": "борис_каптелов_via_vote",
+      "name": "Борис Каптелов via @vote",
+      "group": "person",
+      "val": 1.0,
+      "description": "Борис Каптелов via @vote (2 messages)"
+    },
+    {
+      "id": "dias_bek",
+      "name": "Dias Bek",
+      "group": "person",
+      "val": 1.0,
+      "description": "Dias Bek (2 messages)"
+    },
+    {
+      "id": "коля_тузенко",
+      "name": "Коля Тузенко",
+      "group": "person",
+      "val": 1.0,
+      "description": "Коля Тузенко (2 messages)"
+    },
+    {
+      "id": "sergey_polissar",
+      "name": "Sergey Polissar",
+      "group": "person",
+      "val": 1.0,
+      "description": "Sergey Polissar (2 messages)"
+    },
+    {
+      "id": "anna_kovaleva",
+      "name": "Anna Kovaleva",
+      "group": "person",
+      "val": 1.0,
+      "description": "Anna Kovaleva (2 messages)"
+    },
+    {
+      "id": "kolya_tuzenko",
+      "name": "Коля Тузенко",
+      "group": "person",
+      "val": 1.0,
+      "description": "Коля Тузенко (2 messages)"
+    },
+    {
+      "id": "ilya_cyrillic",
+      "name": "Илья",
+      "group": "person",
+      "val": 1.0,
+      "description": "Илья (2 messages)"
+    },
+    {
+      "id": "irina_cyrillic",
+      "name": "Ирина",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ирина (2 messages)"
+    },
+    {
+      "id": "julia_vakhidova",
+      "name": "Julia Vakhidova",
+      "group": "person",
+      "val": 1.0,
+      "description": "Julia Vakhidova (1 messages)"
+    },
+    {
+      "id": "anatoly_reutov",
+      "name": "Anatoly Reutov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Anatoly Reutov (1 messages)"
+    },
+    {
+      "id": "sergey_bergmann",
+      "name": "Sergey Bergmann",
+      "group": "person",
+      "val": 1.0,
+      "description": "Sergey Bergmann (1 messages)"
+    },
+    {
+      "id": "irina",
+      "name": "Irina",
+      "group": "person",
+      "val": 1.0,
+      "description": "Irina (1 messages)"
+    },
+    {
+      "id": "yaroslav_smirnov",
+      "name": "Yaroslav Smirnov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Yaroslav Smirnov (1 messages)"
+    },
+    {
+      "id": "vladimir_bogomolov",
+      "name": "Vladimir Bogomolov",
+      "group": "person",
+      "val": 1.0,
+      "description": "Vladimir Bogomolov (1 messages)"
+    },
+    {
+      "id": "elena_zangeeva",
+      "name": "Elena Zangeeva",
+      "group": "person",
+      "val": 1.0,
+      "description": "Elena Zangeeva (1 messages)"
+    },
+    {
+      "id": "alexander",
+      "name": "Alexander",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexander (1 messages)"
+    },
+    {
+      "id": "ольга_окунева",
+      "name": "Ольга Окунева",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ольга Окунева (1 messages)"
+    },
+    {
+      "id": "defi_vas_velvet",
+      "name": "DeFi Vas | Velvet",
+      "group": "person",
+      "val": 1.0,
+      "description": "DeFi Vas | Velvet (1 messages)"
+    },
+    {
+      "id": "evgeny_semernoy",
+      "name": "Evgeny Semernoy",
+      "group": "person",
+      "val": 1.0,
+      "description": "Evgeny Semernoy (1 messages)"
+    },
+    {
+      "id": "valentin",
+      "name": "Valentin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Valentin (1 messages)"
+    },
+    {
+      "id": "сергей_шершень",
+      "name": "Сергей Шершень",
+      "group": "person",
+      "val": 1.0,
+      "description": "Сергей Шершень (1 messages)"
+    },
+    {
+      "id": "natalya_pridacha",
+      "name": "Natalya Pridacha",
+      "group": "person",
+      "val": 1.0,
+      "description": "Natalya Pridacha (1 messages)"
+    },
+    {
+      "id": "evgeny",
+      "name": "Evgeny",
+      "group": "person",
+      "val": 1.0,
+      "description": "Evgeny (1 messages)"
+    },
+    {
+      "id": "nastia_volokhova",
+      "name": "Nastia volokhova",
+      "group": "person",
+      "val": 1.0,
+      "description": "Nastia volokhova (1 messages)"
+    },
+    {
+      "id": "julia_kuzmina",
+      "name": "Julia Kuzmina",
+      "group": "person",
+      "val": 1.0,
+      "description": "Julia Kuzmina (1 messages)"
+    },
+    {
+      "id": "tim1984",
+      "name": "Tim1984",
+      "group": "person",
+      "val": 1.0,
+      "description": "Tim1984 (1 messages)"
+    },
+    {
+      "id": "alex_b",
+      "name": "Alex B",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alex B (1 messages)"
+    },
+    {
+      "id": "alexey",
+      "name": "Alexey",
+      "group": "person",
+      "val": 1.0,
+      "description": "Alexey (1 messages)"
+    },
+    {
+      "id": "konstantin_bayandin",
+      "name": "Konstantin Bayandin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Konstantin Bayandin (1 messages)"
+    },
+    {
+      "id": "любовь_силаева",
+      "name": "Любовь Силаева",
+      "group": "person",
+      "val": 1.0,
+      "description": "Любовь Силаева (1 messages)"
+    },
+    {
+      "id": "soldatova_nastia",
+      "name": "Soldatova Nastia",
+      "group": "person",
+      "val": 1.0,
+      "description": "Soldatova Nastia (1 messages)"
+    },
+    {
+      "id": "ruslan_zaydullin",
+      "name": "Ruslan Zaydullin",
+      "group": "person",
+      "val": 1.0,
+      "description": "Ruslan Zaydullin (1 messages)"
+    },
+    {
+      "id": "elena_k",
+      "name": "Elena K",
+      "group": "person",
+      "val": 1.0,
+      "description": "Elena K (1 messages)"
+    },
+    {
+      "id": "lyubov_silaeva",
+      "name": "Любовь Силаева",
+      "group": "person",
+      "val": 1.0,
+      "description": "Любовь Силаева (1 messages)"
+    },
+    {
+      "id": "msg_13",
+      "name": "Message: Юля, привет. Как дела? Есть супе...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Yulia MY: Юля, привет. Как дела? Есть супер предложение..."
+    },
+    {
+      "id": "msg_12",
+      "name": "Message: Как-то так, если кто-то ищет)...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Yulia MY: Как-то так, если кто-то ищет)..."
+    },
+    {
+      "id": "msg_11",
+      "name": "Message: У кого-нибудь есть американски...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Pavel: У кого-нибудь есть американский номер?..."
+    },
+    {
+      "id": "msg_10",
+      "name": "Message: Спасибо, друзья!!...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by K G: Спасибо, друзья!!..."
+    },
+    {
+      "id": "msg_9",
+      "name": "Message: Увы, не в Эксмо, а в его дочке ...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Julia Vakhidova: Увы, не в Эксмо, а в его дочке Корпорации Российский Учебник..."
+    },
+    {
+      "id": "msg_6",
+      "name": "Message: А я думаю про всех🙂...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Andrew Tadewald: А я думаю про всех🙂..."
+    },
+    {
+      "id": "msg_5",
+      "name": "Message: Мой бизнес партнер делает рен...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Сергей Подольский: Мой бизнес партнер делает рентабельный бизнес🤣..."
+    },
+    {
+      "id": "msg_4",
+      "name": "Message: Но он не прибыльный...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Борис Каптелов: Но он не прибыльный..."
+    },
+    {
+      "id": "msg_3",
+      "name": "Message: Кстати, у меня коучинг центр е...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Ирина: Кстати, у меня коучинг центр есть..."
+    },
+    {
+      "id": "msg_2",
+      "name": "Message: Да, коворкинг. Я делал в Шелке...",
+      "group": "message",
+      "val": 2,
+      "description": "Message by Ilyas Taytsenov: Да, коворкинг. Я делал в Шелке. Но тогда не было Wework..."
+    }
+  ],
+  "links": [
+    {
+      "source": "ilyas_taytsenov",
+      "target": "msg_2",
+      "value": 1.0
+    },
+    {
+      "source": "ирина",
+      "target": "msg_3",
+      "value": 1.0
+    },
+    {
+      "source": "борис_каптелов",
+      "target": "msg_4",
+      "value": 1.0
+    },
+    {
+      "source": "сергей_подольский",
+      "target": "msg_5",
+      "value": 1.0
+    },
+    {
+      "source": "andrew_tadewald",
+      "target": "msg_6",
+      "value": 1.0
+    },
+    {
+      "source": "irina_cyrillic",
+      "target": "msg_3",
+      "value": 1.0
+    },
+    {
+      "source": "ilyas_taytsenov",
+      "target": "msg_3",
+      "value": 1.0
+    },
+    {
+      "source": "ilyas_taytsenov",
+      "target": "msg_4",
+      "value": 1.0
+    },
+    {
+      "source": "sergey_podolskiy",
+      "target": "msg_5",
+      "value": 1.0
+    },
+    {
+      "source": "julia_vakhidova",
+      "target": "msg_9",
+      "value": 1.0
+    },
+    {
+      "source": "k_g",
+      "target": "msg_10",
+      "value": 1.0
+    },
+    {
+      "source": "pavel",
+      "target": "msg_11",
+      "value": 1.0
+    },
+    {
+      "source": "yulia_my",
+      "target": "msg_12",
+      "value": 1.0
+    },
+    {
+      "source": "yulia_my",
+      "target": "msg_13",
+      "value": 1.0
+    },
+    {
+      "source": "ilyas_taytsenov",
+      "target": "msg_5",
+      "value": 1.0
+    },
+    {
+      "source": "ilyas_taytsenov",
+      "target": "msg_6",
+      "value": 1.0
+    }
+  ]
+}

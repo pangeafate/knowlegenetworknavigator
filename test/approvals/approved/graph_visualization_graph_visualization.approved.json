@@ -1,0 +1,104 @@
+{
+  "links": [
+    {
+      "metadata": {
+        "interaction_strength": "high",
+        "last_interaction": "2024-09-07T09:15:00Z",
+        "message_frequency": 6.2
+      },
+      "source": "person_001",
+      "target": "thread_001",
+      "type": "participates_in",
+      "weight": 8.5
+    },
+    {
+      "metadata": {
+        "interaction_strength": "medium",
+        "last_interaction": "2024-09-06T14:22:00Z",
+        "message_frequency": 4.0
+      },
+      "source": "person_002",
+      "target": "thread_001",
+      "type": "participates_in",
+      "weight": 5.3
+    }
+  ],
+  "metadata": {
+    "generated_at": "2024-09-07T10:30:00Z",
+    "graph_type": "knowledge_network",
+    "query_duration_ms": 150,
+    "total_links": 2,
+    "total_nodes": 3
+  },
+  "nodes": [
+    {
+      "color": "#ff6b6b",
+      "group": 1,
+      "id": "person_001",
+      "metadata": {
+        "centrality_score": 0.85,
+        "expertise_domains": [
+          "machine-learning",
+          "python"
+        ],
+        "message_count": 42
+      },
+      "name": "Alice Johnson",
+      "size": 10,
+      "type": "person"
+    },
+    {
+      "color": "#4ecdc4",
+      "group": 1,
+      "id": "person_002",
+      "metadata": {
+        "centrality_score": 0.62,
+        "expertise_domains": [
+          "frontend",
+          "react"
+        ],
+        "message_count": 28
+      },
+      "name": "Bob Smith",
+      "size": 8,
+      "type": "person"
+    },
+    {
+      "color": "#95e1d3",
+      "group": 2,
+      "id": "thread_001",
+      "metadata": {
+        "message_count": 127,
+        "participants": 2,
+        "thread_duration_days": 7
+      },
+      "name": "Project Discussion",
+      "size": 15,
+      "type": "thread"
+    }
+  ],
+  "statistics": {
+    "average_degree": 1.33,
+    "clustering_coefficient": 0.0,
+    "graph_density": 0.67,
+    "link_types": {
+      "participates_in": 2
+    },
+    "node_types": {
+      "message": 0,
+      "person": 2,
+      "thread": 1
+    }
+  },
+  "visualization_config": {
+    "3d_enabled": true,
+    "color_scheme": "categorical",
+    "force_strength": -300,
+    "link_distance": 50,
+    "node_size_scale": [
+      5,
+      20
+    ],
+    "physics_enabled": true
+  }
+}

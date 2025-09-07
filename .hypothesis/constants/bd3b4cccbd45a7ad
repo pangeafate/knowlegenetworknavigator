@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/services/configuration_manager.py
+# hypothesis_version: 6.138.14
+
+['/metrics', '10s', '1h', '1m', '30s', '5m', '5s', 'access', 'admin_password', 'admin_user', 'alerts.yml', 'analytics', 'apiVersion', 'config', 'dashboard', 'dashboards', 'datasources', 'datasources.yml', 'domain', 'editable', 'evaluation_interval', 'from', 'global', 'grafana', 'grafana.ini', 'groups', 'http_port', 'id', 'isDefault', 'job_name', 'metrics_path', 'monitoring', 'name', 'now', 'panels', 'paths', 'prometheus', 'prometheus.yml', 'provisioning', 'proxy', 'refresh', 'refresh_intervals', 'reporting_enabled', 'root_url', 'rule_files', 'rules', 'schemaVersion', 'scrape_configs', 'scrape_interval', 'security', 'server', 'static_configs', 'targets', 'time', 'timepicker', 'title', 'to', 'type', 'url', 'w']

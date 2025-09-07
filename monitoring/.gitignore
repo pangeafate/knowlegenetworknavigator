@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Test results
+test-results/
+playwright-report/
+test-results-*/
+
+# Screenshots and videos
+test-results/**/*.png
+test-results/**/*.webm
+test-results/**/*.mp4
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

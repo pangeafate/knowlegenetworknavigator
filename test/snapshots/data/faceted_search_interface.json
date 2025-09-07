@@ -1,0 +1,173 @@
+{
+  "facet_panels": {
+    "authors": {
+      "expanded": true,
+      "facets": [
+        {
+          "count": 123,
+          "selected": true,
+          "value": "bob"
+        },
+        {
+          "count": 145,
+          "selected": true,
+          "value": "alice"
+        },
+        {
+          "count": 76,
+          "selected": false,
+          "value": "david"
+        },
+        {
+          "count": 89,
+          "selected": false,
+          "value": "charlie"
+        }
+      ],
+      "title": "Authors"
+    },
+    "content_type": {
+      "expanded": true,
+      "facets": [
+        {
+          "count": 1245,
+          "selected": true,
+          "value": "text"
+        },
+        {
+          "count": 234,
+          "selected": false,
+          "value": "link"
+        },
+        {
+          "count": 567,
+          "selected": true,
+          "value": "code"
+        },
+        {
+          "count": 89,
+          "selected": false,
+          "value": "image"
+        }
+      ],
+      "title": "Content Type"
+    },
+    "expertise_areas": {
+      "expanded": true,
+      "facets": [
+        {
+          "count": 189,
+          "selected": false,
+          "value": "data-science"
+        },
+        {
+          "count": 234,
+          "selected": true,
+          "value": "machine-learning"
+        },
+        {
+          "count": 345,
+          "selected": false,
+          "value": "web-development"
+        },
+        {
+          "count": 456,
+          "selected": true,
+          "value": "python"
+        }
+      ],
+      "title": "Expertise Areas"
+    },
+    "time_period": {
+      "expanded": false,
+      "facets": [
+        {
+          "count": 12,
+          "selected": false,
+          "value": "last_hour"
+        },
+        {
+          "count": 234,
+          "selected": false,
+          "value": "last_week"
+        },
+        {
+          "count": 45,
+          "selected": true,
+          "value": "last_day"
+        },
+        {
+          "count": 789,
+          "selected": false,
+          "value": "last_month"
+        }
+      ],
+      "title": "Time Period"
+    }
+  },
+  "result_display": {
+    "grouping": {
+      "enabled": true,
+      "group_by": "thread",
+      "group_count": 8
+    },
+    "pagination": {
+      "has_next": true,
+      "has_previous": false,
+      "page": 1,
+      "per_page": 20,
+      "total_results": 47
+    },
+    "sort_options": {
+      "available": [
+        "relevance",
+        "date",
+        "author",
+        "thread"
+      ],
+      "current": "relevance"
+    },
+    "view_mode": "mixed"
+  },
+  "search_interface": {
+    "query_input": {
+      "auto_complete": {
+        "enabled": true,
+        "min_chars": 3,
+        "suggestion_count": 5
+      },
+      "current_query": "python machine learning",
+      "query_suggestions": [
+        "python machine learning algorithms",
+        "python machine learning libraries",
+        "python machine learning projects",
+        "python machine learning tutorial"
+      ]
+    },
+    "search_type_selector": {
+      "available_types": [
+        {
+          "description": "Find by connections",
+          "label": "Graph Search",
+          "type": "graph"
+        },
+        {
+          "description": "Find by meaning",
+          "label": "Semantic Search",
+          "type": "semantic"
+        },
+        {
+          "description": "Find exact matches",
+          "label": "Keyword Search",
+          "type": "keyword"
+        },
+        {
+          "description": "Find similar text",
+          "label": "Fuzzy Search",
+          "type": "fuzzy"
+        }
+      ],
+      "selected": "semantic"
+    }
+  }
+}

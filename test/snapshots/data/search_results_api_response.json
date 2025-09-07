@@ -1,0 +1,62 @@
+{
+  "pagination": {
+    "has_next": false,
+    "page": 1,
+    "per_page": 20,
+    "total_results": 15
+  },
+  "performance": {},
+  "query": {
+    "filters": {
+      "author": null,
+      "date_range": null,
+      "message_type": "text"
+    },
+    "text": "python machine learning",
+    "type": "semantic_search"
+  },
+  "results": {
+    "messages": [
+      {
+        "author": "alice",
+        "content": "I've been working on a machine learning model with Python",
+        "context": {
+          "related_messages": [
+            "msg_124",
+            "msg_125"
+          ],
+          "reply_count": 3,
+          "thread_id": "thread_001"
+        },
+        "id": "msg_123",
+        "relevance_score": 0.92
+      },
+      {
+        "author": "bob",
+        "content": "Check out this Python library for ML preprocessing",
+        "context": {
+          "related_messages": [
+            "msg_457"
+          ],
+          "reply_count": 1,
+          "thread_id": "thread_002"
+        },
+        "id": "msg_456",
+        "relevance_score": 0.87
+      }
+    ],
+    "persons": [
+      {
+        "expertise_match": [
+          "python",
+          "machine-learning"
+        ],
+        "id": "alice",
+        "message_matches": 12,
+        "name": "Alice",
+        "relevance_score": 0.85
+      }
+    ]
+  },
+  "status": "success"
+}

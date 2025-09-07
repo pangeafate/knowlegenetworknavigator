@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/monitoring/services/metrics_collector_utils.py
+# hypothesis_version: 6.138.14
+
+[100, 3600, 86400, ',', '-', '.', '_', 'avg_response_time_ms', 'collections', 'connections', 'cpu_percent', 'disk_usage_percent', 'memory_percent', 'total_collections', 'total_connections', 'total_vectors', 'unnamed_metric', 'vectors_count']

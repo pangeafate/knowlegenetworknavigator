@@ -1,0 +1,169 @@
+# Mutation Testing Configuration for Critical Modules
+# Phase 2, Step 8: Comprehensive mutation testing on business logic
+
+[mutmut]
+# Main configuration
+runner = "python -m pytest"
+backup = false
+show-times = 10
+use-patch-file = true
+apply-from-patch-file = true
+
+# Target critical modules for mutation testing
+paths_to_mutate = [
+    "src/infrastructure/databases/neo4j/neo4j_client.py",
+    "src/application/services/telegram_parsing_service.py", 
+    "src/infrastructure/embeddings/storage/vector_manager.py",
+    "src/presentation/web/graph_routes.py"
+]
+
+# Exclude non-business logic from mutation
+paths_to_exclude = [
+    "test/*",
+    "tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/mock/*",
+    "*/fixtures/*",
+    "venv/*"
+]
+
+# Test discovery patterns
+test_command = "python -m pytest -x --tb=short {test_cmds}"
+
+# Timeout settings (in seconds)
+timeout = 60
+
+# Coverage settings - only mutate lines covered by tests
+use_coverage = true
+coverage_data = ".coverage"
+
+[mutation_targets]
+# Configuration for specific critical modules
+
+[mutation_targets.neo4j_client]
+file = "src/infrastructure/databases/neo4j/neo4j_client.py"
+test_files = [
+    "test/unit/infrastructure/test_neo4j_client.py",
+    "test/integration/test_neo4j_integration.py"
+]
+focus_methods = [
+    "_validate_connection_uri",
+    "get_schema", 
+    "read_query",
+    "write_query",
+    "health_check"
+]
+critical_logic = [
+    "conditional_operators",  # ==, !=, <, >, etc.
+    "boolean_operators",      # and, or, not
+    "return_statements",      # early returns, None vs values
+    "exception_handling"      # try/catch logic
+]
+
+[mutation_targets.telegram_parsing]  
+file = "src/application/services/telegram_parsing_service.py"
+test_files = [
+    "test/unit/services/test_telegram_parsing_service.py"
+]
+focus_methods = [
+    "parse_html_content",
+    "convert_to_domain_entities", 
+    "_analyze_html_content",
+    "_calculate_parsing_quality"
+]
+critical_logic = [
+    "conditional_operators",
+    "arithmetic_operators",   # counting, calculations
+    "string_operations",      # regex, parsing logic
+    "list_operations"        # message processing
+]
+
+[mutation_targets.vector_manager]
+file = "src/infrastructure/embeddings/storage/vector_manager.py"  
+test_files = [
+    "test/unit/embeddings/test_vector_manager_*.py"
+]
+focus_methods = [
+    "store_message_embeddings",
+    "store_person_profiles",
+    "search_similar",
+    "__init__"
+]
+critical_logic = [
+    "conditional_operators", 
+    "arithmetic_operators",
+    "validation_logic",      # input validation
+    "batch_operations"       # batch size logic
+]
+
+[mutation_targets.graph_routes]
+file = "src/presentation/web/graph_routes.py"
+test_files = [
+    "test/unit/web/test_graph_routes.py", 
+    "test/integration/test_web_endpoints.py"
+]
+focus_methods = [
+    "get_graph_data",
+    "search_graph",
+    "get_graph_statistics"
+]
+critical_logic = [
+    "conditional_operators",
+    "request_parsing",       # parameter extraction
+    "error_handling",        # HTTP error responses
+    "data_transformation"    # response formatting
+]
+
+[mutation_operators]
+# Specific mutation operators to apply
+
+[mutation_operators.arithmetic]
+enabled = true
+operators = ["+", "-", "*", "//", "/", "%", "**"]
+
+[mutation_operators.comparison] 
+enabled = true
+operators = ["<", "<=", ">", ">=", "==", "!=", "is", "is not", "in", "not in"]
+
+[mutation_operators.logical]
+enabled = true
+operators = ["and", "or", "not"]
+
+[mutation_operators.constants]
+enabled = true
+# Mutate common constants
+numbers = [0, 1, -1, 100, 1000]
+booleans = [true, false]
+strings = ["", "test", "null"]
+
+[mutation_operators.statements]
+enabled = true
+# Mutate control flow
+return_statements = true
+break_continue = true
+if_conditions = true
+
+[quality_thresholds]
+# Success criteria - 80%+ kill rate required
+minimum_kill_rate = 0.80
+target_kill_rate = 0.90
+
+# Alert thresholds
+low_kill_rate_warning = 0.70
+critical_kill_rate = 0.50
+
+[reporting]
+# Detailed reporting configuration
+generate_html_report = true
+generate_json_report = true
+report_directory = "mutation_testing/reports"
+include_source_code = true
+include_mutant_details = true
+
+[execution]
+# Parallel execution settings
+parallel_execution = true
+max_workers = 4
+chunk_size = 10

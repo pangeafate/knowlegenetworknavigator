@@ -1,0 +1,87 @@
+{
+  "aggregations": {
+    "authors": {
+      "Alex Rodriguez": 1,
+      "Dr. Sarah Chen": 2
+    },
+    "avg_similarity": 0.888,
+    "max_similarity": 0.942,
+    "min_similarity": 0.834,
+    "threads": {
+      "thread_ai_discussion": 2,
+      "thread_neural_nets": 1
+    }
+  },
+  "query": {
+    "search_type": "semantic_similarity",
+    "text": "machine learning algorithms",
+    "timestamp": "2024-09-07T10:30:00Z",
+    "vector_dimensions": 384
+  },
+  "results": [
+    {
+      "content": "Deep learning algorithms have revolutionized machine learning applications",
+      "document_id": "<ID:8627>",
+      "metadata": {
+        "author": "Dr. Sarah Chen",
+        "message_type": "user",
+        "thread_id": "thread_ai_discussion",
+        "timestamp": "2024-08-15T14:22:00Z",
+        "word_count": 12
+      },
+      "similarity_score": 0.942,
+      "vector_metadata": {
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_quality": 0.89,
+        "vector_norm": 1.0
+      }
+    },
+    {
+      "content": "Supervised learning techniques are fundamental to most ML algorithms",
+      "document_id": "<ID:4756>",
+      "metadata": {
+        "author": "Alex Rodriguez",
+        "message_type": "user",
+        "thread_id": "thread_ai_discussion",
+        "timestamp": "2024-08-14T09:15:00Z",
+        "word_count": 10
+      },
+      "similarity_score": 0.887,
+      "vector_metadata": {
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_quality": 0.92,
+        "vector_norm": 1.0
+      }
+    },
+    {
+      "content": "Neural networks form the backbone of modern machine learning systems",
+      "document_id": "<ID:3711>",
+      "metadata": {
+        "author": "Dr. Sarah Chen",
+        "message_type": "user",
+        "thread_id": "thread_neural_nets",
+        "timestamp": "2024-08-13T16:45:00Z",
+        "word_count": 11
+      },
+      "similarity_score": 0.834,
+      "vector_metadata": {
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_quality": 0.85,
+        "vector_norm": 1.0
+      }
+    }
+  ],
+  "search_metadata": {
+    "max_results": 10,
+    "search_time_ms": 45,
+    "similarity_threshold": 0.7,
+    "total_documents": 1250,
+    "vector_index": "messages_index_v2"
+  },
+  "search_quality": {
+    "author_diversity": 0.67,
+    "relevance_confidence": 0.91,
+    "result_diversity": 0.76,
+    "temporal_distribution": "recent_weighted"
+  }
+}

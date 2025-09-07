@@ -1,0 +1,64 @@
+{
+  "interaction_performance": {
+    "animation_smoothness": 0.95,
+    "scene_updates_per_second": 60
+  },
+  "optimization_stats": {
+    "frustum_culling": {
+      "culling_efficiency": 0.22,
+      "enabled": true,
+      "objects_culled": 15,
+      "objects_visible": 52
+    },
+    "instancing": {
+      "draw_call_reduction": 0.67,
+      "enabled": true,
+      "instanced_objects": 45
+    },
+    "level_of_detail": {
+      "enabled": true,
+      "high_detail_objects": 30,
+      "lod_levels_used": [
+        0,
+        1,
+        2
+      ],
+      "low_detail_objects": 12,
+      "medium_detail_objects": 25
+    }
+  },
+  "quality_metrics": {
+    "rendering_quality": {
+      "antialiasing_effectiveness": 0.87,
+      "shadow_quality": "high",
+      "texture_filtering": "trilinear",
+      "visual_fidelity_score": 0.92
+    },
+    "user_experience": {
+      "overall_ux_score": 0.91,
+      "responsiveness_score": 0.91,
+      "smoothness_score": 0.94,
+      "visual_clarity_score": 0.89
+    }
+  },
+  "render_stats": {
+    "frame_rate": {
+      "average_fps": 58.7,
+      "max_fps": 60,
+      "min_fps": 45
+    },
+    "geometry_stats": {
+      "culled_triangles": 3090,
+      "draw_calls": 67,
+      "total_triangles": 15420,
+      "vertices_rendered": 24660,
+      "visible_triangles": 12330
+    },
+    "memory_usage": {
+      "buffer_memory_mb": 3.2,
+      "geometry_memory_mb": 12.5,
+      "texture_memory_mb": 8.3,
+      "total_gpu_memory_mb": 24.0
+    }
+  }
+}

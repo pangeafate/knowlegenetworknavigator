@@ -1,0 +1,4 @@
+# file: /Users/sergeypodolskiy/CODEBASE/25 09 06 Knowlege Network Navigator/src/infrastructure/embeddings/storage/vector_manager.py
+# hypothesis_version: 6.138.14
+
+[100, 1000, 'batch_processed', 'batch_size', 'batch_store', 'collection', 'data_source', 'embedding_count', 'empty_input', 'initialization', 'messages', 'persons', 'qdrant_storage', 'sample_message_id', 'sample_metadata_keys', 'stored_count', 'storing_messages', 'storing_profiles', 'storing_threads', 'threads']

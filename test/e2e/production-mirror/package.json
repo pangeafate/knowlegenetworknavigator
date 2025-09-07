@@ -1,0 +1,56 @@
+{
+  "name": "knowledge-network-navigator-e2e-production-mirror",
+  "version": "1.0.0",
+  "description": "Production-mirroring E2E tests for Knowledge Network Navigator with NO MOCKS",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --config=playwright.config.js",
+    "test:headed": "playwright test --config=playwright.config.js --headed",
+    "test:debug": "playwright test --config=playwright.config.js --debug",
+    "test:ui": "playwright test --config=playwright.config.js --ui",
+    "test:chromium": "playwright test --config=playwright.config.js --project=chromium",
+    "test:firefox": "playwright test --config=playwright.config.js --project=firefox",
+    "test:webkit": "playwright test --config=playwright.config.js --project=webkit",
+    "test:startup": "playwright test --config=playwright.config.js specs/app-startup.spec.js",
+    "test:visualization": "playwright test --config=playwright.config.js specs/visualization.spec.js",
+    "test:search": "playwright test --config=playwright.config.js specs/search-navigation.spec.js",
+    "test:data": "playwright test --config=playwright.config.js specs/data-pipeline.spec.js",
+    "report": "playwright show-report test-results/html-report",
+    "setup": "node infrastructure/setup.js",
+    "teardown": "node infrastructure/teardown.js",
+    "containers:up": "docker-compose -f docker-compose.test.yml up -d",
+    "containers:down": "docker-compose -f docker-compose.test.yml down -v",
+    "containers:logs": "docker-compose -f docker-compose.test.yml logs -f",
+    "start:test-server": "cd ../../../ && source venv/bin/activate && FLASK_RUN_PORT=5002 python3 run_web_demo.py"
+  },
+  "keywords": [
+    "e2e",
+    "testing",
+    "playwright",
+    "production-mirror",
+    "no-mocks",
+    "flask",
+    "neo4j",
+    "qdrant",
+    "3d-visualization"
+  ],
+  "author": "Knowledge Network Navigator Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/knowledge-network-navigator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/knowledge-network-navigator/issues"
+  },
+  "homepage": "https://github.com/your-org/knowledge-network-navigator#readme",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

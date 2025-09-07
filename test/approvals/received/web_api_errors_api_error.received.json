@@ -1,0 +1,60 @@
+{
+  "client_statistics": {
+    "average_request_interval": 3.2,
+    "failed_requests": 100,
+    "peak_usage_period": "09:00-10:00",
+    "rate_limited_requests": 1000,
+    "successful_requests": 14650,
+    "total_requests_today": 15750
+  },
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Request rate limit exceeded",
+    "severity": "low",
+    "timestamp": "<TIMESTAMP>",
+    "type": "rate_limit_error"
+  },
+  "headers": {
+    "retry_after": "1800",
+    "x_ratelimit_limit": "1000",
+    "x_ratelimit_remaining": "0",
+    "x_ratelimit_reset": "1694084400"
+  },
+  "rate_limit_details": {
+    "burst_limit": 50,
+    "burst_usage": 50,
+    "current_usage": 1000,
+    "limit_type": "per_client_per_hour",
+    "limit_value": 1000,
+    "rate_limit_window": "1_hour",
+    "reset_in_seconds": 1800,
+    "reset_time": "2024-09-07T11:00:00Z"
+  },
+  "rate_limit_policy": {
+    "burst_allowance": 50,
+    "premium_limit": 5000,
+    "requests_per_day": 10000,
+    "requests_per_hour": 1000,
+    "tier": "standard",
+    "upgrade_available": true,
+    "upgrade_tier": "premium"
+  },
+  "request": {
+    "client_identifier": "api_key_abc123def456",
+    "endpoint": "/api/search/vector",
+    "ip_address": "198.51.100.42",
+    "method": "GET",
+    "request_id": "<ID:2836>"
+  },
+  "resolution": {
+    "contact_sales": "sales@company.com",
+    "optimization_suggestions": [
+      "Batch multiple queries where possible",
+      "Cache frequently accessed data",
+      "Implement client-side rate limiting"
+    ],
+    "recommended_action": "wait_for_reset",
+    "retry_after_seconds": 1800,
+    "upgrade_account_url": "https://billing.company.com/upgrade"
+  }
+}

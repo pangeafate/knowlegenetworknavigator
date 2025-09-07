@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paginated Response Schema",
+  "description": "Schema for paginated API responses (persons, messages, relationships)",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "array",
+      "description": "Array of records for current page",
+      "items": {
+        "type": "object",
+        "description": "Individual record (structure varies by endpoint)"
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "description": "Pagination metadata",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Current page number (1-based)"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Number of records per page"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of records available"
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of pages"
+        },
+        "hasNext": {
+          "type": "boolean",
+          "description": "Whether there is a next page"
+        },
+        "hasPrevious": {
+          "type": "boolean",
+          "description": "Whether there is a previous page"
+        },
+        "nextPage": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Next page number (null if no next page)"
+        },
+        "previousPage": {
+          "type": ["integer", "null"], 
+          "minimum": 1,
+          "description": "Previous page number (null if no previous page)"
+        }
+      },
+      "required": ["page", "limit", "total", "totalPages", "hasNext", "hasPrevious"],
+      "additionalProperties": false
+    },
+    "filters": {
+      "type": "object",
+      "description": "Applied filters (if any)",
+      "additionalProperties": true
+    },
+    "sorting": {
+      "type": "object",
+      "description": "Applied sorting (if any)",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "Field used for sorting"
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["asc", "desc"],
+          "description": "Sort direction"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional response metadata",
+      "properties": {
+        "queryTime": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Query execution time in milliseconds"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Response timestamp"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": ["records", "pagination"],
+  "additionalProperties": false
+}

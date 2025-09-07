@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-navigator/schemas/graph_visualization",
+  "title": "Graph Visualization Data Schema",
+  "description": "Schema for graph data from Database Services to Web API",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": ["message", "person", "thread"]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "author": {"type": "string"},
+              "timestamp": {"type": "string"},
+              "content": {"type": "string"},
+              "message_count": {"type": "number"}
+            }
+          }
+        },
+        "required": ["id", "label", "type"],
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array", 
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": ["source", "target", "relationship"],
+        "additionalProperties": true
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_nodes": {"type": "number"},
+        "total_edges": {"type": "number"},
+        "node_types": {"type": "object"},
+        "generated_at": {"type": "string"}
+      },
+      "required": ["total_nodes", "total_edges"]
+    }
+  },
+  "required": ["nodes", "edges", "metadata"],
+  "additionalProperties": false
+}

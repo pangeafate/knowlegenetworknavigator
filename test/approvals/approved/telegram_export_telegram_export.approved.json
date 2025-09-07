@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "export_metadata": {
+    "processing_errors": 0,
+    "service_messages": 0,
+    "total_messages": 1,
+    "unique_participants": 1,
+    "user_messages": 1
+  },
+  "export_summary": {
+    "failed_processing": 0,
+    "processed_successfully": 1,
+    "success": true
+  },
+  "messages": [
+    {
+      "author": "John Doe",
+      "content": "Hello everyone! This is a test message with some content.",
+      "id": "<ID:2632>",
+      "timestamp": "<TIMESTAMP>",
+      "type": "user"
+    }
+  ],
+  "participants": [
+    "John Doe"
+  ],
+  "statistics": {
+    "message_types": {
+      "service": 0,
+      "user": 1
+    },
+    "messages_by_author": {
+      "John Doe": 1
+    }
+  }
+}
